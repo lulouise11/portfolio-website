@@ -1,36 +1,46 @@
 const choices = document.querySelector('.choices');
-const scenes = new Map(Array.from(document.querySelectorAll('[data-concept]'), scene => [scene.dataset.concept, scene]));
+const hero = document.querySelector('.hero');
+const portrait = hero.querySelector('img');
 const loading = document.querySelector('.loading');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const concepts = new Set(['brown', 'green', 'blue']);
+const previousLinks = new Map([
+  ['close-up', 'brown'],
+  ['cutout', 'green'],
+  ['diptych', 'blue']
+]);
 
-let selected = scenes.get('close-up');
 let pointer = null;
 let frame = null;
 
-function clearMotion(scene) {
-  scene.removeAttribute('data-tracing');
-  scene.removeAttribute('data-opening');
-  scene.style.removeProperty('--depth');
+function selectConcept(value) {
+  const concept = previousLinks.get(value) ?? value;
+  const selected = concepts.has(concept) ? concept : 'brown';
+  hero.dataset.concept = selected;
+  choices.querySelector('input[value="' + selected + '"]').checked = true;
+  clearPointer();
 }
 
 function renderMotion() {
   frame = null;
   if (reducedMotion.matches) {
-    clearMotion(selected);
+    hero.removeAttribute('data-tracing');
+    hero.removeAttribute('data-opening');
+    hero.style.removeProperty('--depth');
     return;
   }
 
-  const bounds = selected.getBoundingClientRect();
   const travel = Math.max(0, scrollY);
-  selected.style.setProperty('--depth', `${Math.min(56, travel * .36)}px`);
+  hero.style.setProperty('--depth', Math.min(48, travel * .35) + 'px');
 
   if (pointer && finePointer.matches) {
-    selected.style.setProperty('--pointer-x', `${pointer.x - bounds.left}px`);
-    selected.style.setProperty('--pointer-y', `${pointer.y - bounds.top}px`);
-    selected.setAttribute('data-tracing', '');
+    const bounds = hero.getBoundingClientRect();
+    hero.style.setProperty('--pointer-x', (pointer.x - bounds.left) + 'px');
+    hero.style.setProperty('--pointer-y', (pointer.y - bounds.top) + 'px');
+    hero.setAttribute('data-tracing', '');
   } else {
-    selected.removeAttribute('data-tracing');
+    hero.removeAttribute('data-tracing');
   }
 }
 
@@ -43,39 +53,23 @@ function clearPointer() {
   queueMotion();
 }
 
-function selectConcept(concept) {
-  const scene = scenes.get(concept) ?? scenes.get('close-up');
-  if (scene !== selected) {
-    clearMotion(selected);
-    selected.hidden = true;
-    selected = scene;
-    selected.hidden = false;
-  }
-
-  choices.querySelector(`input[value="${selected.dataset.concept}"]`).checked = true;
-  clearPointer();
-}
-
 choices.addEventListener('change', event => {
   const concept = event.target.value;
-  if (!scenes.has(concept)) return;
+  if (!concepts.has(concept)) return;
 
   selectConcept(concept);
-  history.replaceState(null, '', `#${concept}`);
+  history.replaceState(null, '', '#' + concept);
 });
 
-for (const scene of scenes.values()) {
-  scene.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !finePointer.matches || reducedMotion.matches) return;
+hero.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reducedMotion.matches || !finePointer.matches) return;
 
-    pointer = { x: event.clientX, y: event.clientY };
-    queueMotion();
-  }, { passive: true });
+  pointer = { x: event.clientX, y: event.clientY };
+  queueMotion();
+}, { passive: true });
 
-  scene.addEventListener('pointerleave', clearPointer);
-  scene.addEventListener('animationend', () => scene.removeAttribute('data-opening'));
-}
-
+hero.addEventListener('pointerleave', clearPointer);
+hero.addEventListener('animationend', () => hero.removeAttribute('data-opening'));
 window.addEventListener('scroll', queueMotion, { passive: true });
 window.addEventListener('resize', queueMotion, { passive: true });
 window.addEventListener('hashchange', () => selectConcept(location.hash.slice(1)));
@@ -83,11 +77,12 @@ reducedMotion.addEventListener('change', clearPointer);
 finePointer.addEventListener('change', clearPointer);
 
 selectConcept(location.hash.slice(1));
+choices.hidden = false;
 
 const loadingStatus = setTimeout(() => { loading.hidden = false; }, 180);
-selected.querySelector('img').decode()
+portrait.decode()
   .then(() => {
-    if (!reducedMotion.matches) selected.setAttribute('data-opening', '');
+    if (!reducedMotion.matches) hero.setAttribute('data-opening', '');
   })
   .catch(() => {})
   .finally(() => {
