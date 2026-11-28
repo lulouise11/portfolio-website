@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>RUYI · Selfie concepts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <aside class="review" aria-label="Hero design review">
+    <div class="review__inner">
+      <p class="review__title">Hero concepts</p>
+      <fieldset class="choices">
+        <legend class="visually-hidden">Choose a portrait treatment</legend>
+        <input class="visually-hidden" type="radio" name="concept" id="select-close-up" value="close-up" aria-controls="hero-close-up" checked>
+        <label for="select-close-up">Close-Up</label>
+        <input class="visually-hidden" type="radio" name="concept" id="select-cutout" value="cutout" aria-controls="hero-cutout">
+        <label for="select-cutout">Cutout</label>
+        <input class="visually-hidden" type="radio" name="concept" id="select-diptych" value="diptych" aria-controls="hero-diptych">
+        <label for="select-diptych">Diptych</label>
+      </fieldset>
+    </div>
+  </aside>
+
+  <main class="preview">
+    <p class="loading" role="status" hidden>Loading portrait</p>
+
+    <section class="hero hero--close-up" id="hero-close-up" data-concept="close-up" aria-labelledby="title-close-up">
+      <div class="hero__field" aria-hidden="true"></div>
+      <img class="hero__portrait" src="portrait.webp" width="1003" height="1350" fetchpriority="high" alt="Portrait of Ruyi in a white top">
+      <div class="hero__light" aria-hidden="true"></div>
+      <p class="hero__label">Portfolio</p>
+      <h1 class="hero__name" id="title-close-up">RUYI</h1>
+    </section>
+
+    <section class="hero hero--cutout" id="hero-cutout" data-concept="cutout" aria-labelledby="title-cutout" hidden>
+      <div class="hero__field" aria-hidden="true"></div>
+      <p class="hero__label">Portfolio</p>
+      <h1 class="hero__name" id="title-cutout">RUYI</h1>
+      <img class="hero__portrait" src="portrait.webp" width="1003" height="1350" alt="Portrait of Ruyi in a white top">
+      <div class="hero__light" aria-hidden="true"></div>
+    </section>
+
+    <section class="hero hero--diptych" id="hero-diptych" data-concept="diptych" aria-labelledby="title-diptych" hidden>
+      <div class="hero__field" aria-hidden="true"></div>
+      <p class="hero__label">Portfolio</p>
+      <h1 class="hero__name" id="title-diptych">RUYI</h1>
+      <figure class="primary-crop">
+        <img class="hero__portrait" src="portrait.webp" width="1003" height="1350" alt="Portrait of Ruyi in a white top">
+      </figure>
+      <div class="detail-crop" aria-hidden="true">
+        <img src="portrait.webp" width="1003" height="1350" alt="">
+      </div>
+      <div class="hero__light" aria-hidden="true"></div>
+    </section>
+  </main>
+</body>
+</html>
