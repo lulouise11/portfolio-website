@@ -103,8 +103,8 @@ body {
   --pointer-y: 45%;
   --paper: #452d25;
   --ink: #fffaf4;
-  --accent: #ffe1cd;
-  --muted: #f4ddcc;
+  --accent: #ffede0;
+  --muted: #fff0e4;
   --rule: #e1b49a70;
   --glow: #f5ba7938;
   --glow-middle: #f5ba791a;
@@ -303,8 +303,8 @@ body {
 .hero[data-concept='blue'] {
   --paper: #182943;
   --ink: #f8fbff;
-  --accent: #c6dbff;
-  --muted: #cbdcf1;
+  --accent: #e2eeff;
+  --muted: #e4ecf8;
   --rule: #aac3e977;
   --glow: #85b2f53e;
   --glow-middle: #85b2f51b;
