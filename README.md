@@ -1,13 +1,9 @@
 # Ruyi’s portfolio
 
-The Design menu compares three versions of the Field Notes direction.
+The Design menu compares the three warm portrait treatments and a separate Liquid Glass interpretation. Each shares the hand-drawn Ruyi signature, DM Sans typography and the same content. The glass treatment uses CSS translucency, backdrop blur and edge highlights across the interface.
 
-- **Photo Print** uses Instrument Serif and DM Sans, with a tilted portrait print.
-- **Letterpress** uses Libre Baskerville and DM Sans, with a straight inset border and ruled paper.
-- **Studio** uses Plus Jakarta Sans, with a warm olive palette and arch-cut print.
+The signature intro plays once per tab. The background, lighting and portrait move at different speeds on scroll, and the Work and About sections have their own moving light layers. Motion can be disabled in the footer and respects system reduced-motion preferences.
 
-The project tabs use arrow keys, Home and End. A copied project link opens the selected category directly. The categories are placeholders for Ruyi’s own project materials.
-
-Scroll moves the hero background and portrait at different speeds. A desktop pointer adds a soft light and slight portrait tilt. The footer’s Motion effects setting is saved in the browser. The site respects the system’s reduced-motion setting.
+The project tabs use arrow keys, Home and End. A copied project link opens the selected category directly. Categories are placeholders for Ruyi’s project materials.
 
 To preview locally, run `python3 -m http.server 4174` from the repository root.

@@ -15,6 +15,7 @@ const shareStatus = document.querySelector('#share-status');
 const shareFallback = document.querySelector('#share-fallback');
 const shareInput = shareFallback.querySelector('input');
 const sections = Array.from(document.querySelectorAll('main > section'));
+const layeredSections = sections.filter(section => section.querySelector('.section-light'));
 const navLinks = Array.from(document.querySelectorAll('.header nav a'));
 let selectedProject = 0;
 let shareTimer;
@@ -152,8 +153,15 @@ function updateScroll() {
 
   if (!motionEnabled()) return;
   const heroDistance = Math.min(distance, hero.offsetHeight);
-  hero.style.setProperty('--background-y', `${heroDistance * .18}px`);
-  hero.style.setProperty('--photo-y', `${heroDistance * -.075}px`);
+  hero.style.setProperty('--background-y', `${heroDistance * .25}px`);
+  hero.style.setProperty('--light-y', `${heroDistance * -.16}px`);
+  hero.style.setProperty('--photo-y', `${heroDistance * -.11}px`);
+  layeredSections.forEach(section => {
+    const bounds = section.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+    const distanceFromCenter = window.innerHeight / 2 - (bounds.top + bounds.height / 2);
+    section.style.setProperty('--section-y', `${distanceFromCenter * .22}px`);
+  });
 }
 
 function scheduleScroll() {
@@ -186,10 +194,12 @@ syncLocation();
 syncMotion();
 if (motionEnabled() && !location.hash) {
   try {
-    if (!sessionStorage.getItem('ruyi-field-notes-intro')) {
-      sessionStorage.setItem('ruyi-field-notes-intro', 'seen');
+    if (!sessionStorage.getItem('ruyi-signature-intro')) {
+      sessionStorage.setItem('ruyi-signature-intro', 'seen');
       intro.hidden = false;
-      setTimeout(() => { intro.hidden = true; }, 730);
+      intro.addEventListener('animationend', event => {
+        if (event.target === intro) intro.hidden = true;
+      });
     }
   } catch {
     // The page opens immediately when session storage is unavailable.
