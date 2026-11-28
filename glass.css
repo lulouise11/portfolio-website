@@ -28,6 +28,7 @@
 body {
   margin: 0;
   isolation: isolate;
+  overflow-x: clip;
   color: var(--cream);
   font: 400 1rem/1.55 "DM Sans", system-ui, sans-serif;
 }
@@ -276,8 +277,6 @@ section[id] { scroll-margin-top: var(--navigation); }
 /* One editorial composition, with type overlapping the metal-tinted photo edge. */
 .hero {
   position: relative;
-  overflow: hidden;
-  overflow: clip;
 }
 
 .hero-inner {
