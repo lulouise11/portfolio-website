@@ -1,55 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>RUYI · Hero concepts</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="preview.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ruyi’s international communication portfolio.">
+<title>Ruyi — International Communication Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="site.js"></script>
 </head>
-<body>
-  <aside class="review" aria-label="Design review">
-    <div class="review-inner">
-      <p class="review-title">Hero concepts</p>
-      <fieldset class="choices">
-        <legend class="visually-hidden">Choose a concept to preview</legend>
-        <input class="visually-hidden" type="radio" name="concept" id="concept-a" value="a" checked>
-        <label for="concept-a">Photo Print</label>
-        <input class="visually-hidden" type="radio" name="concept" id="concept-b" value="b">
-        <label for="concept-b">Aperture</label>
-        <input class="visually-hidden" type="radio" name="concept" id="concept-c" value="c">
-        <label for="concept-c">Gallery</label>
-      </fieldset>
+<body data-edition="folio">
+<a class="skip" href="#main">Skip to content</a>
+<div class="intro" aria-hidden="true" hidden><span>R</span><span>U</span><span>Y</span><span>I</span></div>
+<header class="header">
+  <a class="wordmark" href="#top" aria-label="Ruyi, home">RUYI<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a></nav>
+  <label class="edition"><span>Version</span><select id="edition" aria-label="Design version">
+    <option value="folio">01 · Field Notes</option><option value="signal">02 · Signal</option><option value="print">03 · Contact Sheet</option>
+  </select></label>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-background" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> International Communication Student</p>
+      <h1 class="folio-title">Curiosity<br> <em>travels.</em></h1>
+      <h1 class="signal-title">Between<br> <em>worlds.</em></h1>
+      <h1 class="print-title">Hello,<br> <em>I’m Ruyi.</em></h1>
+      <p>Hi, I’m Ruyi. I explore how stories, ideas and people connect across cultures.</p>
+      <a class="cta" href="#work">Explore my work</a>
     </div>
-  </aside>
-
-  <main class="stage">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="wordmark">RUYI</p>
-        <h1 id="hero-title">Work in <em>focus.</em></h1>
-        <p class="intro">A closer look at my projects and the thinking behind them.</p>
-        <button class="project-button" type="button" id="preview-projects" aria-haspopup="dialog">View projects</button>
-      </div>
-
-      <figure class="portrait">
-        <div class="portrait-art">
-          <div class="photo-frame">
-            <img src="assets/portrait.webp" width="960" height="1200" alt="A person in an olive jacket looking out of a studio window">
-          </div>
-        </div>
-        <figcaption>Sample portrait</figcaption>
-      </figure>
-    </section>
-  </main>
-
-  <dialog id="projects-dialog" aria-labelledby="projects-title" aria-describedby="projects-note">
-    <h2 id="projects-title">Project overview</h2>
-    <p id="projects-note">This button will lead to the project overview once that section is ready.</p>
-    <form method="dialog">
-      <button class="project-button" type="submit" autofocus>Close</button>
-    </form>
-  </dialog>
+    <figure class="portrait">
+      <div class="photo"><img src="assets/portrait.webp" alt="Ruyi in a white top against a deep red studio backdrop" width="900" height="1125" fetchpriority="high"></div>
+      <figcaption>Ruyi <span>Portfolio portrait</span></figcaption>
+    </figure>
+    <div class="hero-index"><span>Portfolio</span><span>Culture / Communication / Creative Practice</span></div>
+  </div>
+</section>
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="section-top"><h2 id="work-title">Selected <em>work</em></h2><p>Sample case studies</p></div>
+  <div class="workspace">
+    <div class="tabs" role="tablist" aria-label="Projects" aria-orientation="vertical">
+      <button id="tab-culture" role="tab" aria-selected="true" aria-controls="project"><span>01</span> Culture in Translation</button>
+      <button id="tab-campaign" role="tab" aria-selected="false" aria-controls="project" tabindex="-1"><span>02</span> First Week, Together</button>
+      <button id="tab-story" role="tab" aria-selected="false" aria-controls="project" tabindex="-1"><span>03</span> A Place Between</button>
+    </div>
+    <article class="project" id="project" role="tabpanel" aria-labelledby="tab-culture" tabindex="0">
+      <div class="project-art" aria-hidden="true"><span>Culture in<br>Translation</span></div>
+      <div class="project-copy"><p class="eyebrow">Intercultural research · Sample</p><h3>Culture in Translation</h3><p>How does the same message change when it moves between cultures?</p></div>
+    </article>
+  </div>
+</section>
+<section class="about" id="about" aria-labelledby="about-title">
+  <div><p class="eyebrow">About Ruyi</p><h2 id="about-title">A name.<br><em>Four lines.</em></h2><p>I study international communication and I’m interested in what happens when people bring different perspectives to the same conversation.</p></div>
+  <ul class="acrostic">
+    <li><strong>R</strong><span>ooted in curiosity</span></li>
+    <li><strong>U</strong><span>nbound by borders</span></li>
+    <li><strong>Y</strong><span>earning to create</span></li>
+    <li><strong>I</strong><span>nspired by connection</span></li>
+  </ul>
+</section>
+</main>
+<footer><a class="wordmark" href="#top">RUYI<span>.</span></a><a href="#top">Back to top</a></footer>
 </body>
 </html>
