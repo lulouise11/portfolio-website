@@ -1,83 +1,155 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-edition="overlap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ruyi’s international communication portfolio.">
+  <meta name="theme-color" content="#25130f">
   <title>Ruyi — International Communication Portfolio</title>
   <link rel="icon" href="assets/ruyi-signature.svg">
-  <link rel="stylesheet" href="signature.css">
-  <script defer src="signature.js"></script>
+  <script>
+    // Set the design and intro before the first paint.
+    const initialVersion = new URLSearchParams(location.search).get('version');
+    if (initialVersion === 'panorama' || initialVersion === 'aperture') {
+      document.documentElement.dataset.edition = initialVersion;
+    }
+    let allowMotion = true;
+    try {
+      allowMotion = localStorage.getItem('ruyi-motion') !== 'off';
+    } catch {
+      // Storage may be unavailable in private or embedded browsers.
+    }
+    document.documentElement.dataset.motion = allowMotion ? 'on' : 'off';
+    if (allowMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.dataset.intro = 'playing';
+    }
+  </script>
+  <link rel="stylesheet" href="glass.css">
+  <script defer src="glass.js"></script>
 </head>
-<body data-edition="print">
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="intro" aria-hidden="true" hidden><svg class="signature signature-draw" viewBox="0 0 256 124" aria-hidden="true"><path pathLength="1" d="M11 63 C25 70 47 60 55 44 C63 29 61 15 57 16 C53 17 56 31 51 47 C46 65 34 87 25 95 C36 77 44 48 56 30 C68 11 89 8 97 19 C107 33 86 50 67 53 C76 57 80 80 93 81 C100 82 106 75 115 61"/><path pathLength="1" d="M115 61 C111 72 107 84 116 82 C125 80 134 65 139 57 C134 68 130 80 139 78 C145 77 151 70 158 59 C154 70 153 78 160 76 C167 75 175 63 180 55 C171 78 161 104 145 113 C136 118 127 115 132 107 C139 96 161 87 182 76 C189 72 194 65 199 58 C195 68 192 75 199 75 C204 75 210 70 215 64"/><path pathLength="1" d="M204 47 Q207 45 210 46"/><path pathLength="1" d="M186 94 C207 86 226 83 248 86"/></svg></div>
-  <header class="header">
-    <a class="wordmark" href="#top" aria-label="Ruyi, home"><svg class="signature signature-mark" viewBox="0 0 256 124" aria-hidden="true"><path pathLength="1" d="M11 63 C25 70 47 60 55 44 C63 29 61 15 57 16 C53 17 56 31 51 47 C46 65 34 87 25 95 C36 77 44 48 56 30 C68 11 89 8 97 19 C107 33 86 50 67 53 C76 57 80 80 93 81 C100 82 106 75 115 61"/><path pathLength="1" d="M115 61 C111 72 107 84 116 82 C125 80 134 65 139 57 C134 68 130 80 139 78 C145 77 151 70 158 59 C154 70 153 78 160 76 C167 75 175 63 180 55 C171 78 161 104 145 113 C136 118 127 115 132 107 C139 96 161 87 182 76 C189 72 194 65 199 58 C195 68 192 75 199 75 C204 75 210 70 215 64"/><path pathLength="1" d="M204 47 Q207 45 210 46"/><path pathLength="1" d="M186 94 C207 86 226 83 248 86"/></svg></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a></nav>
-    <label class="edition"><span>Design</span><select id="edition" aria-label="Design version">
-      <option value="print">Photo Print</option><option value="letter">Letterpress</option><option value="studio">Studio</option><option value="glass">Liquid Glass</option>
-    </select></label>
-    <div class="page-progress" aria-hidden="true"></div>
-  </header>
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-background" aria-hidden="true"></div>
-      <div class="hero-light" aria-hidden="true"></div>
-      <div class="pointer-light" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1>Welcome to <em>Ruyi's story</em></h1>
-          <p>International communication student</p>
-          <a class="cta" href="#work">View my work</a>
-        </div>
-        <div class="portrait-depth">
-          <figure class="portrait">
-            <div class="photo"><img src="assets/ruyi-editorial.webp" alt="Ruyi in a white top against a deep red studio backdrop" width="900" height="1125" fetchpriority="high"></div>
+<body>
+  <svg class="signature-source" width="0" height="0" aria-hidden="true">
+    <defs>
+    <path id="signature-r" pathLength="1" d="M11 63 C25 70 47 60 55 44 C63 29 61 15 57 16 C53 17 56 31 51 47 C46 65 34 87 25 95 C36 77 44 48 56 30 C68 11 89 8 97 19 C107 33 86 50 67 53 C76 57 80 80 93 81 C100 82 106 75 115 61"/>
+    <path id="signature-uyi" pathLength="1" d="M115 61 C111 72 107 84 116 82 C125 80 134 65 139 57 C134 68 130 80 139 78 C145 77 151 70 158 59 C154 70 153 78 160 76 C167 75 175 63 180 55 C171 78 161 104 145 113 C136 118 127 115 132 107 C139 96 161 87 182 76 C189 72 194 65 199 58 C195 68 192 75 199 75 C204 75 210 70 215 64"/>
+    <path id="signature-dot" pathLength="1" d="M204 47 Q207 45 210 46"/>
+    <path id="signature-finish" pathLength="1" d="M186 94 C207 86 226 83 248 86"/>
+    </defs>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <div class="scene-image"><img src="assets/copper-glass.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>
+    <div class="scene-light"></div>
+    <div class="scene-shade"></div>
+    <div class="pointer-light"></div>
+  </div>
+
+  <div class="intro" role="region" aria-label="Signature intro">
+    <svg class="signature signature-draw" viewBox="0 0 256 124" aria-hidden="true">
+          <use href="#signature-r"/>
+          <use href="#signature-uyi"/>
+          <use href="#signature-dot"/>
+          <use href="#signature-finish"/>
+    </svg>
+    <button class="glass-button intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <div id="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <a class="wordmark" href="#top" aria-label="Ruyi, home">
+        <svg class="signature signature-mark" viewBox="0 0 256 124" aria-hidden="true">
+          <use href="#signature-r"/>
+          <use href="#signature-uyi"/>
+          <use href="#signature-dot"/>
+          <use href="#signature-finish"/>
+        </svg>
+      </a>
+      <nav class="glass" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <div class="page-progress" aria-hidden="true"></div>
+      </nav>
+      <label class="edition glass">
+        <span class="visually-hidden">Design version</span>
+        <select id="edition">
+          <option value="overlap">Overlap</option>
+          <option value="panorama">Panorama</option>
+          <option value="aperture">Aperture</option>
+        </select>
+      </label>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="welcome">
+        <div class="hero-inner content-width">
+          <div class="hero-copy">
+            <h1 id="welcome"><span>Welcome to</span> <em>Ruyi's story</em></h1>
+            <p>International communication student</p>
+            <a class="cta glass-button" href="#work">View my work</a>
+          </div>
+          <figure class="portrait-depth">
+            <div class="portrait">
+              <div class="photo"><img src="assets/ruyi-editorial.webp" alt="Ruyi in a white top against a deep red studio backdrop" width="900" height="1125" fetchpriority="high"></div>
+            </div>
           </figure>
         </div>
-      </div>
-    </section>
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="section-light" aria-hidden="true"></div>
-      <div class="section-top"><h2 id="work-title">Work</h2><button id="share" type="button">Copy project link</button></div>
-      <div class="workspace">
-        <div class="tabs" role="tablist" aria-label="Project categories" aria-orientation="vertical">
-          <button id="tab-research" role="tab" aria-selected="true" aria-controls="project-research">Research</button>
-          <button id="tab-campaign" role="tab" aria-selected="false" aria-controls="project-campaign" tabindex="-1">Campaigns</button>
-          <button id="tab-storytelling" role="tab" aria-selected="false" aria-controls="project-storytelling" tabindex="-1">Storytelling</button>
+      </section>
+
+      <section class="work content-width" id="work" aria-labelledby="work-title">
+        <div class="section-top">
+          <h2 id="work-title">Work</h2>
+          <button class="glass-button" id="share" type="button">Copy project link</button>
         </div>
-        <article class="project" id="project-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
-          <div class="project-art research" aria-hidden="true"></div>
-          <h3>Research</h3><p>Project materials coming soon.</p>
-        </article>
-        <article class="project" id="project-campaign" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0" hidden>
-          <div class="project-art campaign" aria-hidden="true"></div>
-          <h3>Campaigns</h3><p>Project materials coming soon.</p>
-        </article>
-        <article class="project" id="project-storytelling" role="tabpanel" aria-labelledby="tab-storytelling" tabindex="0" hidden>
-          <div class="project-art storytelling" aria-hidden="true"></div>
-          <h3>Storytelling</h3><p>Project materials coming soon.</p>
-        </article>
+        <div class="workspace">
+          <div class="tabs glass" role="tablist" aria-label="Project categories" aria-orientation="vertical">
+            <button id="tab-research" role="tab" aria-selected="true" aria-controls="project-research">Research</button>
+            <button id="tab-campaign" role="tab" aria-selected="false" aria-controls="project-campaign" tabindex="-1">Campaigns</button>
+            <button id="tab-storytelling" role="tab" aria-selected="false" aria-controls="project-storytelling" tabindex="-1">Storytelling</button>
+          </div>
+          <article class="project glass" id="project-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
+            <h3>Research</h3>
+            <p>Project materials coming soon.</p>
+          </article>
+          <article class="project glass" id="project-campaign" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0" hidden>
+            <h3>Campaigns</h3>
+            <p>Project materials coming soon.</p>
+          </article>
+          <article class="project glass" id="project-storytelling" role="tabpanel" aria-labelledby="tab-storytelling" tabindex="0" hidden>
+            <h3>Storytelling</h3>
+            <p>Project materials coming soon.</p>
+          </article>
+        </div>
+        <p class="visually-hidden" id="share-status" role="status"></p>
+        <label id="share-fallback" hidden>Project link <input type="url" readonly></label>
+      </section>
+
+      <section class="about content-width" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <ul class="acrostic glass">
+          <li><span class="visually-hidden">Rooted in curiosity</span><span class="line" aria-hidden="true"><strong>R</strong>ooted in curiosity</span></li>
+          <li><span class="visually-hidden">Unbound by borders</span><span class="line" aria-hidden="true"><strong>U</strong>nbound by borders</span></li>
+          <li><span class="visually-hidden">Yearning to create</span><span class="line" aria-hidden="true"><strong>Y</strong>earning to create</span></li>
+          <li><span class="visually-hidden">Inspired by connection</span><span class="line" aria-hidden="true"><strong>I</strong>nspired by connection</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer content-width glass">
+      <a class="wordmark" href="#top" aria-label="Ruyi, home">
+        <svg class="signature signature-mark" viewBox="0 0 256 124" aria-hidden="true">
+          <use href="#signature-r"/>
+          <use href="#signature-uyi"/>
+          <use href="#signature-dot"/>
+          <use href="#signature-finish"/>
+        </svg>
+      </a>
+      <div class="footer-controls">
+        <button class="glass-button" id="replay" type="button">Replay intro</button>
+        <button class="glass-button" id="motion" type="button" aria-pressed="true">Motion effects</button>
       </div>
-      <p class="visually-hidden" id="share-status" role="status"></p>
-      <label id="share-fallback" hidden>Project link <input type="url" readonly></label>
-    </section>
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="section-light" aria-hidden="true"></div>
-      <h2 id="about-title">About me</h2>
-      <ul class="acrostic">
-        <li><span class="visually-hidden">Rooted in curiosity</span><span class="line" aria-hidden="true"><strong>R</strong>ooted in curiosity</span></li>
-        <li><span class="visually-hidden">Unbound by borders</span><span class="line" aria-hidden="true"><strong>U</strong>nbound by borders</span></li>
-        <li><span class="visually-hidden">Yearning to create</span><span class="line" aria-hidden="true"><strong>Y</strong>earning to create</span></li>
-        <li><span class="visually-hidden">Inspired by connection</span><span class="line" aria-hidden="true"><strong>I</strong>nspired by connection</span></li>
-      </ul>
-    </section>
-  </main>
-  <footer>
-    <a class="wordmark" href="#top" aria-label="Ruyi, home"><svg class="signature signature-mark" viewBox="0 0 256 124" aria-hidden="true"><path pathLength="1" d="M11 63 C25 70 47 60 55 44 C63 29 61 15 57 16 C53 17 56 31 51 47 C46 65 34 87 25 95 C36 77 44 48 56 30 C68 11 89 8 97 19 C107 33 86 50 67 53 C76 57 80 80 93 81 C100 82 106 75 115 61"/><path pathLength="1" d="M115 61 C111 72 107 84 116 82 C125 80 134 65 139 57 C134 68 130 80 139 78 C145 77 151 70 158 59 C154 70 153 78 160 76 C167 75 175 63 180 55 C171 78 161 104 145 113 C136 118 127 115 132 107 C139 96 161 87 182 76 C189 72 194 65 199 58 C195 68 192 75 199 75 C204 75 210 70 215 64"/><path pathLength="1" d="M204 47 Q207 45 210 46"/><path pathLength="1" d="M186 94 C207 86 226 83 248 86"/></svg></a>
-    <button id="motion" type="button" aria-pressed="true">Motion effects</button>
-    <a href="#top">Back to top</a>
-  </footer>
+      <a class="back-to-top" href="#top">Back to top</a>
+    </footer>
+  </div>
 </body>
 </html>

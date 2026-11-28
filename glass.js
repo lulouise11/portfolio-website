@@ -1,10 +1,15 @@
 const root = document.documentElement;
 const edition = document.querySelector('#edition');
 const hero = document.querySelector('.hero');
+const scene = document.querySelector('.scene');
 const portrait = document.querySelector('.portrait');
 const header = document.querySelector('.header');
 const motion = document.querySelector('#motion');
 const intro = document.querySelector('.intro');
+const introSkip = intro.querySelector('.intro-skip');
+const replay = document.querySelector('#replay');
+const page = document.querySelector('#page');
+const main = document.querySelector('#main');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(any-pointer: fine)');
 const compact = matchMedia('(max-width: 740px)');
@@ -15,46 +20,74 @@ const shareStatus = document.querySelector('#share-status');
 const shareFallback = document.querySelector('#share-fallback');
 const shareInput = shareFallback.querySelector('input');
 const sections = Array.from(document.querySelectorAll('main > section'));
-const layeredSections = sections.filter(section => section.querySelector('.section-light'));
 const navLinks = Array.from(document.querySelectorAll('.header nav a'));
 let selectedProject = 0;
 let shareTimer;
-let motionPreference = true;
+let motionPreference = root.dataset.motion !== 'off';
 let frame;
-
-try {
-  motionPreference = localStorage.getItem('ruyi-motion') !== 'off';
-} catch {
-  // Keep the preference in memory when storage is unavailable.
-}
+let introTimer;
+let introReturnFocus;
 
 function motionEnabled() {
   return motionPreference && !reducedMotion.matches;
 }
 
 function syncMotion() {
-  root.dataset.motion = motionEnabled() ? 'on' : 'off';
-  motion.setAttribute('aria-pressed', String(motionEnabled()));
+  const enabled = motionEnabled();
+  root.dataset.motion = enabled ? 'on' : 'off';
+  motion.setAttribute('aria-pressed', String(enabled));
   motion.disabled = reducedMotion.matches;
-  if (!motionEnabled()) {
-    intro.hidden = true;
+  replay.disabled = !enabled;
+  if (!enabled) {
+    finishIntro();
     clearPointer();
   }
   scheduleScroll();
 }
 
+function playIntro(returnFocus) {
+  if (!motionEnabled() || introTimer !== undefined) return;
+  introReturnFocus = returnFocus;
+  root.dataset.intro = 'playing';
+  page.inert = true;
+  introTimer = setTimeout(finishIntro, 3600);
+  if (returnFocus) introSkip.focus({ preventScroll: true });
+}
+
+function finishIntro(restoreFocus = false) {
+  if (!root.dataset.intro) return;
+  const focusWasInIntro = intro.contains(document.activeElement);
+  clearTimeout(introTimer);
+  introTimer = undefined;
+  delete root.dataset.intro;
+  page.inert = false;
+  if (restoreFocus || focusWasInIntro) {
+    (introReturnFocus?.disabled ? motion : introReturnFocus ?? main).focus({ preventScroll: true });
+  }
+  introReturnFocus = undefined;
+}
+
+intro.addEventListener('animationend', event => {
+  if (event.target === intro && event.animationName === 'intro-exit') finishIntro();
+});
+introSkip.addEventListener('click', () => finishIntro(true));
+replay.addEventListener('click', () => playIntro(replay));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && root.dataset.intro) finishIntro(true);
+});
+
 function syncLocation() {
   const url = new URL(location.href);
   const version = url.searchParams.get('version');
   const project = url.searchParams.get('project');
-  edition.value = Array.from(edition.options).some(option => option.value === version) ? version : 'print';
-  document.body.dataset.edition = edition.value;
+  edition.value = Array.from(edition.options).some(option => option.value === version) ? version : 'overlap';
+  root.dataset.edition = edition.value;
   openProject(Math.max(0, panels.findIndex(panel => panel.id === `project-${project}`)));
   scheduleScroll();
 }
 
 function openProject(index) {
-  if (selectedProject !== index) panels[index].scrollTop = 0;
+  const projectChanged = selectedProject !== index;
   selectedProject = index;
   tabs.forEach((tab, tabIndex) => {
     const active = tabIndex === index;
@@ -62,6 +95,7 @@ function openProject(index) {
     tab.tabIndex = active ? 0 : -1;
     panels[tabIndex].hidden = !active;
   });
+  if (projectChanged) panels[index].scrollTop = 0;
   shareFallback.hidden = true;
   share.textContent = 'Copy project link';
   shareStatus.textContent = '';
@@ -140,28 +174,26 @@ share.addEventListener('click', async () => {
 function updateScroll() {
   frame = undefined;
   const distance = Math.max(0, window.scrollY);
-  const available = root.scrollHeight - window.innerHeight;
-  header.classList.toggle('scrolled', distance > 12);
-  root.style.setProperty('--progress', available > 0 ? Math.min(1, distance / available) : 0);
-
-  const checkpoint = header.offsetHeight + window.innerHeight * .25;
+  const viewportHeight = window.innerHeight;
+  const available = root.scrollHeight - viewportHeight;
+  const progress = available > 0 ? Math.min(1, distance / available) : 0;
+  const checkpoint = header.offsetHeight + viewportHeight * .25;
   const currentSection = sections.findLast(section => section.getBoundingClientRect().top <= checkpoint);
+  const heroDistance = Math.min(distance, hero.offsetHeight);
+
+  header.classList.toggle('scrolled', distance > 12);
+  header.style.setProperty('--progress', progress);
   navLinks.forEach(link => {
     if (link.hash === `#${currentSection?.id}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 
   if (!motionEnabled()) return;
-  const heroDistance = Math.min(distance, hero.offsetHeight);
-  hero.style.setProperty('--background-y', `${heroDistance * .25}px`);
-  hero.style.setProperty('--light-y', `${heroDistance * -.16}px`);
-  hero.style.setProperty('--photo-y', `${heroDistance * -.11}px`);
-  layeredSections.forEach(section => {
-    const bounds = section.getBoundingClientRect();
-    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-    const distanceFromCenter = window.innerHeight / 2 - (bounds.top + bounds.height / 2);
-    section.style.setProperty('--section-y', `${distanceFromCenter * .22}px`);
-  });
+  scene.style.setProperty('--scene-y', `${progress * viewportHeight * -.59}px`);
+  scene.style.setProperty('--scene-x', `${progress * window.innerWidth * .036}px`);
+  scene.style.setProperty('--light-y', `${progress * viewportHeight * .19}px`);
+  hero.style.setProperty('--photo-y', `${heroDistance * .115}px`);
+  hero.style.setProperty('--panorama-y', `${Math.min(24, heroDistance * .045)}px`);
 }
 
 function scheduleScroll() {
@@ -172,7 +204,7 @@ window.addEventListener('scroll', scheduleScroll, { passive: true });
 window.addEventListener('resize', scheduleScroll);
 
 function clearPointer() {
-  hero.classList.remove('pointer-active');
+  scene.classList.remove('pointer-active');
   portrait.style.removeProperty('--lean-x');
   portrait.style.removeProperty('--lean-y');
 }
@@ -182,28 +214,19 @@ hero.addEventListener('pointermove', event => {
   const bounds = hero.getBoundingClientRect();
   const x = event.clientX - bounds.left;
   const y = event.clientY - bounds.top;
-  hero.style.setProperty('--pointer-x', `${x}px`);
-  hero.style.setProperty('--pointer-y', `${y}px`);
+  scene.style.setProperty('--pointer-x', `${event.clientX}px`);
+  scene.style.setProperty('--pointer-y', `${event.clientY}px`);
   portrait.style.setProperty('--lean-x', `${(0.5 - y / bounds.height) * 9}deg`);
   portrait.style.setProperty('--lean-y', `${(x / bounds.width - 0.5) * 11}deg`);
-  hero.classList.add('pointer-active');
+  scene.classList.add('pointer-active');
 });
 hero.addEventListener('pointerleave', clearPointer);
 
 syncLocation();
 syncMotion();
-if (motionEnabled() && !location.hash) {
-  try {
-    if (!sessionStorage.getItem('ruyi-signature-intro')) {
-      sessionStorage.setItem('ruyi-signature-intro', 'seen');
-      intro.hidden = false;
-      intro.addEventListener('animationend', event => {
-        if (event.target === intro) intro.hidden = true;
-      });
-    }
-  } catch {
-    // The page opens immediately when session storage is unavailable.
-  }
+if (root.dataset.intro) {
+  if (getComputedStyle(intro).visibility === 'hidden') finishIntro();
+  else playIntro();
 }
 
 const acrostic = document.querySelector('.acrostic');

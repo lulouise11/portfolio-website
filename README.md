@@ -1,9 +1,11 @@
 # Ruyi’s portfolio
 
-The Design menu compares the three warm portrait treatments and a separate Liquid Glass interpretation. Each shares the hand-drawn Ruyi signature, DM Sans typography and the same content. The glass treatment uses CSS translucency, backdrop blur and edge highlights across the interface.
+The Design menu switches between Overlap, Panorama, and Aperture. Each uses Liquid Glass surfaces, DM Sans, the original Ruyi signature, and the Letterpress-inspired palette. All three layouts share the same projects and About section. Older preview URLs open Overlap.
 
-The signature intro plays once per tab. The background, lighting and portrait move at different speeds on scroll, and the Work and About sections have their own moving light layers. Motion can be disabled in the footer and respects system reduced-motion preferences.
+One fixed photographic backdrop spans the whole page. On scroll, the glass photograph and reflected light move at separate speeds. The portrait has its own depth and a soft pointer response on desktop.
 
-The project tabs use arrow keys, Home and End. A copied project link opens the selected category directly. Categories are placeholders for Ruyi’s project materials.
+The hand-drawn signature intro plays on each full page load. Visitors can skip it or replay it from the footer. The existing Motion effects preference and system reduced-motion setting turn off both the intro and parallax.
+
+The Work tabs use arrow keys, Home and End. A copied project link opens the selected category. The categories are ready for Ruyi’s project materials.
 
 To preview locally, run `python3 -m http.server 4174` from the repository root.
