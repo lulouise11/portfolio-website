@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>RUYI · Hero concepts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <aside class="review" aria-label="Design review">
+    <div class="review-inner">
+      <p class="review-title">Hero concepts</p>
+      <fieldset class="choices">
+        <legend class="visually-hidden">Choose a concept to preview</legend>
+        <input class="visually-hidden" type="radio" name="concept" id="concept-a" value="a" checked>
+        <label for="concept-a">Photo Print</label>
+        <input class="visually-hidden" type="radio" name="concept" id="concept-b" value="b">
+        <label for="concept-b">Aperture</label>
+        <input class="visually-hidden" type="radio" name="concept" id="concept-c" value="c">
+        <label for="concept-c">Gallery</label>
+      </fieldset>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="wordmark">RUYI</p>
+        <h1 id="hero-title">Work in <em>focus.</em></h1>
+        <p class="intro">A closer look at my projects and the thinking behind them.</p>
+        <button class="project-button" type="button" id="preview-projects" aria-haspopup="dialog">View projects</button>
+      </div>
+
+      <figure class="portrait">
+        <div class="portrait-art">
+          <div class="photo-frame">
+            <img src="assets/portrait.webp" width="960" height="1200" alt="A person in an olive jacket looking out of a studio window">
+          </div>
+        </div>
+        <figcaption>Sample portrait</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <dialog id="projects-dialog" aria-labelledby="projects-title" aria-describedby="projects-note">
+    <h2 id="projects-title">Project overview</h2>
+    <p id="projects-note">This button will lead to the project overview once that section is ready.</p>
+    <form method="dialog">
+      <button class="project-button" type="submit" autofocus>Close</button>
+    </form>
+  </dialog>
+</body>
+</html>
