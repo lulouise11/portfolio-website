@@ -1,20 +1,13 @@
 # Ruyi’s portfolio
 
-Use the Version menu to compare three directions. Each has a shareable address via the version query parameter.
+The Design menu compares three versions of the Field Notes direction.
 
-- **Field Notes** uses a tilted photo print, warm paper and editorial typography.
-- **Signal** pairs an arched portrait with a dark grid and a soft, pointer-reactive light.
-- **Contact Sheet** puts a monochrome portrait on the left and uses indigo and offset print framing.
+- **Photo Print** uses Instrument Serif and DM Sans, with a tilted portrait print.
+- **Letterpress** uses Libre Baskerville and DM Sans, with a straight inset border and ruled paper.
+- **Studio** uses Plus Jakarta Sans, with a warm olive palette and arch-cut print.
 
-## Website plan
+The project tabs use arrow keys, Home and End. A copied project link opens the selected category directly. The categories are placeholders for Ruyi’s own project materials.
 
-1. Introduce Ruyi as an international communication student in the hero. Keep Work and About within reach in the fixed header.
-2. Let visitors browse projects from the left-hand index and read cases in the adjacent scrollable pane. Show the question, approach and deliverables for each case.
-3. Use the RUYI acrostic as a personal signature in the About section.
-4. Replace the labeled sample case studies with Ruyi’s real work once the project materials are available.
+Scroll moves the hero background and portrait at different speeds. A desktop pointer adds a soft light and slight portrait tilt. The footer’s Motion effects setting is saved in the browser. The site respects the system’s reduced-motion setting.
 
-The intro plays once per browsing session. The backgrounds move gently on scroll, and motion respects the visitor’s reduced-motion preference.
-
-## Preview
-
-Run `python3 -m http.server 4174` from the repository root and open http://localhost:4174. The site uses static HTML, CSS and JavaScript.
+To preview locally, run `python3 -m http.server 4174` from the repository root.
