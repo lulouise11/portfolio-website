@@ -5,6 +5,7 @@ const scene = document.querySelector('.scene');
 const portrait = document.querySelector('.portrait');
 const header = document.querySelector('.header');
 const motion = document.querySelector('#motion');
+const motionState = document.querySelector('#motion-state');
 const intro = document.querySelector('.intro');
 const introSkip = intro.querySelector('.intro-skip');
 const replay = document.querySelector('#replay');
@@ -13,31 +14,34 @@ const main = document.querySelector('#main');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(any-pointer: fine)');
 const compact = matchMedia('(max-width: 740px)');
+const nativeScrollMotion = CSS.supports('animation-timeline: scroll(root block)');
 const tabs = Array.from(document.querySelectorAll('[role=tab]'));
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 const share = document.querySelector('#share');
 const shareStatus = document.querySelector('#share-status');
 const shareFallback = document.querySelector('#share-fallback');
 const shareInput = shareFallback.querySelector('input');
-const sections = Array.from(document.querySelectorAll('main > section'));
+const sections = Array.from(document.querySelectorAll('main > section')).reverse();
 const navLinks = Array.from(document.querySelectorAll('.header nav a'));
 let selectedProject = 0;
 let shareTimer;
-let motionPreference = root.dataset.motion !== 'off';
+const requestedMotion = new URLSearchParams(location.search).get('motion');
+let motionMode = root.dataset.motionMode ?? (
+  requestedMotion === 'on' || requestedMotion === 'off' ? requestedMotion : 'auto'
+);
 let frame;
 let introTimer;
 let introReturnFocus;
 
 function motionEnabled() {
-  return motionPreference && !reducedMotion.matches;
+  return motionMode === 'on' || (motionMode === 'auto' && !reducedMotion.matches);
 }
 
 function syncMotion() {
   const enabled = motionEnabled();
   root.dataset.motion = enabled ? 'on' : 'off';
   motion.setAttribute('aria-pressed', String(enabled));
-  motion.disabled = reducedMotion.matches;
-  replay.disabled = !enabled;
+  motionState.textContent = enabled ? 'on' : 'off';
   if (!enabled) {
     finishIntro();
     clearPointer();
@@ -46,11 +50,11 @@ function syncMotion() {
 }
 
 function playIntro(returnFocus) {
-  if (!motionEnabled() || introTimer !== undefined) return;
+  if (introTimer !== undefined) return;
   introReturnFocus = returnFocus;
   root.dataset.intro = 'playing';
   page.inert = true;
-  introTimer = setTimeout(finishIntro, 3600);
+  introTimer = setTimeout(finishIntro, 4200);
   if (returnFocus) introSkip.focus({ preventScroll: true });
 }
 
@@ -62,7 +66,7 @@ function finishIntro(restoreFocus = false) {
   delete root.dataset.intro;
   page.inert = false;
   if (restoreFocus || focusWasInIntro) {
-    (introReturnFocus?.disabled ? motion : introReturnFocus ?? main).focus({ preventScroll: true });
+    (introReturnFocus ?? main).focus({ preventScroll: true });
   }
   introReturnFocus = undefined;
 }
@@ -118,13 +122,19 @@ edition.addEventListener('change', () => {
 window.addEventListener('popstate', syncLocation);
 
 motion.addEventListener('click', () => {
-  motionPreference = !motionPreference;
+  motionMode = motionEnabled() ? 'off' : 'on';
   try {
-    localStorage.setItem('ruyi-motion', motionPreference ? 'on' : 'off');
+    localStorage.setItem('ruyi-motion', motionMode);
   } catch {
     // Keep the current choice for this page.
   }
+  const url = new URL(location.href);
+  if (url.searchParams.has('motion')) {
+    url.searchParams.set('motion', motionMode);
+    history.replaceState(null, '', url);
+  }
   syncMotion();
+  if (motionEnabled()) playIntro(motion);
 });
 reducedMotion.addEventListener('change', syncMotion);
 
@@ -155,6 +165,7 @@ tabs.forEach((tab, index) => {
 share.addEventListener('click', async () => {
   const url = new URL(location.href);
   url.searchParams.set('project', panels[selectedProject].id.replace('project-', ''));
+  url.searchParams.delete('motion');
   url.hash = 'work';
   try {
     await navigator.clipboard.writeText(url.href);
@@ -171,6 +182,14 @@ share.addEventListener('click', async () => {
   }
 });
 
+const overview = document.querySelector('#case-overview');
+document.querySelector('#read-case').addEventListener('click', () => {
+  const project = overview.closest('article');
+  const top = overview.getBoundingClientRect().top - project.getBoundingClientRect().top + project.scrollTop;
+  overview.focus({ preventScroll: true });
+  project.scrollTo({ top, behavior: motionEnabled() ? 'smooth' : 'auto' });
+});
+
 function updateScroll() {
   frame = undefined;
   const distance = Math.max(0, window.scrollY);
@@ -178,7 +197,7 @@ function updateScroll() {
   const available = root.scrollHeight - viewportHeight;
   const progress = available > 0 ? Math.min(1, distance / available) : 0;
   const checkpoint = header.offsetHeight + viewportHeight * .25;
-  const currentSection = sections.findLast(section => section.getBoundingClientRect().top <= checkpoint);
+  const currentSection = sections.find(section => section.getBoundingClientRect().top <= checkpoint);
   const heroDistance = Math.min(distance, hero.offsetHeight);
 
   header.classList.toggle('scrolled', distance > 12);
@@ -189,9 +208,13 @@ function updateScroll() {
   });
 
   if (!motionEnabled()) return;
-  scene.style.setProperty('--scene-y', `${progress * viewportHeight * -.59}px`);
-  scene.style.setProperty('--scene-x', `${progress * window.innerWidth * .036}px`);
-  scene.style.setProperty('--light-y', `${progress * viewportHeight * .19}px`);
+  if (!nativeScrollMotion) {
+    scene.style.setProperty('--scene-y', `${progress * viewportHeight * -.86}px`);
+    scene.style.setProperty('--scene-x', `${progress * window.innerWidth * -.08}px`);
+    scene.style.setProperty('--light-y', `${progress * viewportHeight * .21}px`);
+    scene.style.setProperty('--reflection-x', `${progress * window.innerWidth * -.76}px`);
+    scene.style.setProperty('--reflection-y', `${progress * viewportHeight * .34}px`);
+  }
   hero.style.setProperty('--photo-y', `${heroDistance * .115}px`);
   hero.style.setProperty('--panorama-y', `${Math.min(24, heroDistance * .045)}px`);
 }

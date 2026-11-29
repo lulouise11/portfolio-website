@@ -1,11 +1,11 @@
 # Ruyi’s portfolio
 
-The Design menu switches between Overlap, Panorama, and Aperture. Each uses Liquid Glass surfaces, DM Sans, the original Ruyi signature, and the Letterpress-inspired palette. All three layouts share the same projects and About section. Older preview URLs open Overlap.
+Overlap is the default. The Design menu also includes Panorama and Aperture. Each uses Liquid Glass surfaces, DM Sans, and the Letterpress palette.
 
-One fixed photographic backdrop spans the whole page. On scroll, the glass photograph and reflected light move at separate speeds. The portrait has its own depth and a soft pointer response on desktop.
+One continuous backdrop runs behind the page. Its photograph and reflected light move at separate speeds with native scroll-linked animations and a JavaScript fallback. The portrait has its own depth and responds to a desktop pointer.
 
-The hand-drawn signature intro plays on each full page load. Visitors can skip it or replay it from the footer. The existing Motion effects preference and system reduced-motion setting turn off both the intro and parallax.
+The new signature is drawn on each full page load when motion is on. Visitors can skip the intro or replay it from the footer. The Motion button next to View my work shows the current setting and lets visitors override their saved or system preference. Use `?version=overlap&motion=on` to review immediately with motion enabled.
 
-The Work tabs use arrow keys, Home and End. A copied project link opens the selected category. The categories are ready for Ruyi’s project materials.
+Work opens on **First Hello**, a labeled mock welcome campaign. The project reader includes a cover, brief, invitation poster, and welcome message. The tabs support arrow keys, Home and End. Copied project links open the selected tab.
 
 To preview locally, run `python3 -m http.server 4174` from the repository root.

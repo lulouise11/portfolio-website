@@ -1,55 +1,63 @@
 <!doctype html>
-<html lang="en" data-edition="overlap">
+<html lang="en" data-edition="overlap" data-intro="playing">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ruyi’s international communication portfolio.">
   <meta name="theme-color" content="#25130f">
   <title>Ruyi — International Communication Portfolio</title>
-  <link rel="icon" href="assets/ruyi-signature.svg">
+  <link rel="icon" href="assets/ruyi-mark.svg">
   <script>
-    // Set the design and intro before the first paint.
-    const initialVersion = new URLSearchParams(location.search).get('version');
-    if (initialVersion === 'panorama' || initialVersion === 'aperture') {
-      document.documentElement.dataset.edition = initialVersion;
-    }
-    let allowMotion = true;
-    try {
-      allowMotion = localStorage.getItem('ruyi-motion') !== 'off';
-    } catch {
-      // Storage may be unavailable in private or embedded browsers.
-    }
-    document.documentElement.dataset.motion = allowMotion ? 'on' : 'off';
-    if (allowMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.dataset.intro = 'playing';
-    }
+    // Choose the motion mode before the first paint, so the intro never flashes in late.
+    (() => {
+      const root = document.documentElement;
+      const settings = new URLSearchParams(location.search);
+      const version = settings.get('version');
+      if (version === 'panorama' || version === 'aperture') root.dataset.edition = version;
+      let mode = 'auto';
+      try {
+        const savedMode = localStorage.getItem('ruyi-motion');
+        if (savedMode === 'on' || savedMode === 'off') mode = savedMode;
+      } catch {
+        // Motion still works in browsers that block storage.
+      }
+      const requestedMode = settings.get('motion');
+      if (requestedMode === 'on' || requestedMode === 'off') mode = requestedMode;
+      const enabled = mode === 'on' || (mode === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+      root.dataset.motionMode = mode;
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (!enabled) delete root.dataset.intro;
+    })();
   </script>
-  <link rel="stylesheet" href="glass.css?v=3">
-  <script defer src="glass.js"></script>
+  <link rel="stylesheet" href="portfolio-motion.css">
+  <script defer src="portfolio-motion.js"></script>
 </head>
 <body>
   <svg class="signature-source" width="0" height="0" aria-hidden="true">
     <defs>
-    <path id="signature-r" pathLength="1" d="M11 63 C25 70 47 60 55 44 C63 29 61 15 57 16 C53 17 56 31 51 47 C46 65 34 87 25 95 C36 77 44 48 56 30 C68 11 89 8 97 19 C107 33 86 50 67 53 C76 57 80 80 93 81 C100 82 106 75 115 61"/>
-    <path id="signature-uyi" pathLength="1" d="M115 61 C111 72 107 84 116 82 C125 80 134 65 139 57 C134 68 130 80 139 78 C145 77 151 70 158 59 C154 70 153 78 160 76 C167 75 175 63 180 55 C171 78 161 104 145 113 C136 118 127 115 132 107 C139 96 161 87 182 76 C189 72 194 65 199 58 C195 68 192 75 199 75 C204 75 210 70 215 64"/>
-    <path id="signature-dot" pathLength="1" d="M204 47 Q207 45 210 46"/>
-    <path id="signature-finish" pathLength="1" d="M186 94 C207 86 226 83 248 86"/>
+      <path id="signature-lead" pathLength="1" d="M13 89 C28 89 49 79 62 64 C74 50 82 35 96 23 C107 13 124 9 136 17 C149 26 139 44 123 51 C110 58 99 60 86 59 C104 61 105 76 118 84 C129 91 141 82 151 71"/>
+      <path id="signature-stem" pathLength="1" d="M100 21 C85 41 77 64 64 88 C57 101 48 110 39 113"/>
+      <path id="signature-name" pathLength="1" d="M151 71 C156 65 159 60 161 56 C154 70 146 83 152 87 C159 91 171 78 179 65 C174 75 171 83 176 83 C183 83 193 72 200 60 C195 69 189 81 196 83 C203 85 215 72 222 58 C213 82 201 111 180 126 C163 138 151 134 159 124 C169 110 191 101 216 88 C230 80 240 68 245 58 C238 70 234 81 241 82 C248 83 256 75 265 70 C269 67 275 65 280 65"/>
+      <path id="signature-dot" pathLength="1" d="M250 45 Q253 44 256 44"/>
+      <path id="signature-line" pathLength="1" d="M184 115 C225 100 270 96 305 97 C324 98 337 101 350 95"/>
     </defs>
   </svg>
 
   <div class="scene" aria-hidden="true">
     <div class="scene-image"><img src="assets/copper-glass.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>
     <div class="scene-light"></div>
+    <div class="scene-reflection"></div>
     <div class="scene-shade"></div>
     <div class="pointer-light"></div>
   </div>
 
   <div class="intro" role="region" aria-label="Signature intro">
-    <svg class="signature signature-draw" viewBox="0 0 256 124" aria-hidden="true">
-          <use href="#signature-r"/>
-          <use href="#signature-uyi"/>
-          <use href="#signature-dot"/>
-          <use href="#signature-finish"/>
+    <svg class="signature signature-draw" viewBox="0 0 364 147" aria-hidden="true">
+      <use class="stroke-lead" href="#signature-lead"/>
+      <use class="stroke-stem" href="#signature-stem"/>
+      <use class="stroke-name" href="#signature-name"/>
+      <use class="stroke-dot" href="#signature-dot"/>
+      <use class="stroke-line" href="#signature-line"/>
     </svg>
     <button class="glass-button intro-skip" type="button">Skip intro</button>
   </div>
@@ -58,11 +66,12 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
       <a class="wordmark" href="#top" aria-label="Ruyi, home">
-        <svg class="signature signature-mark" viewBox="0 0 256 124" aria-hidden="true">
-          <use href="#signature-r"/>
-          <use href="#signature-uyi"/>
-          <use href="#signature-dot"/>
-          <use href="#signature-finish"/>
+        <svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
         </svg>
       </a>
       <nav class="glass" aria-label="Main navigation">
@@ -86,7 +95,12 @@
           <div class="hero-copy">
             <h1 id="welcome"><span>Welcome to</span> <em>Ruyi's story</em></h1>
             <p>International communication student</p>
-            <a class="cta glass-button" href="#work">View my work</a>
+            <div class="hero-actions">
+              <a class="cta glass-button" href="#work">View my work</a>
+              <button class="glass-button motion-toggle" id="motion" type="button" aria-label="Motion" aria-pressed="true">
+                Motion <span id="motion-state" aria-hidden="true">on</span>
+              </button>
+            </div>
           </div>
           <figure class="portrait-depth">
             <div class="portrait">
@@ -103,16 +117,45 @@
         </div>
         <div class="workspace">
           <div class="tabs glass" role="tablist" aria-label="Project categories" aria-orientation="vertical">
-            <button id="tab-research" role="tab" aria-selected="true" aria-controls="project-research">Research</button>
-            <button id="tab-campaign" role="tab" aria-selected="false" aria-controls="project-campaign" tabindex="-1">Campaigns</button>
+            <button id="tab-campaign" role="tab" aria-selected="true" aria-controls="project-campaign">Campaigns</button>
+            <button id="tab-research" role="tab" aria-selected="false" aria-controls="project-research" tabindex="-1">Research</button>
             <button id="tab-storytelling" role="tab" aria-selected="false" aria-controls="project-storytelling" tabindex="-1">Storytelling</button>
           </div>
-          <article class="project glass" id="project-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
-            <h3>Research</h3>
-            <p>Project materials coming soon.</p>
+          <article class="project glass case" id="project-campaign" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0">
+            <div class="case-cover">
+              <img src="assets/first-hello.webp" alt="Three students talking over a campus map in a common room" width="1440" height="960" loading="lazy">
+              <div class="case-intro">
+                <p class="case-label">Mock project</p>
+                <h3>First Hello</h3>
+                <p>A welcome campaign for international students.</p>
+                <button class="glass-button read-case" id="read-case" type="button" aria-controls="case-overview">Read case study</button>
+              </div>
+            </div>
+            <div class="case-body" id="case-overview" tabindex="-1">
+              <h4>The brief</h4>
+              <p>Give new international students one easy place to ask a question or meet someone in their first week on campus.</p>
+              <h4>The idea</h4>
+              <p>A student-hosted drop-in at the Campus Commons. The poster points people to a place they can find. The follow-up message tells them what to expect when they arrive.</p>
+              <h4>Campaign materials</h4>
+              <details class="material" name="campaign-material" open>
+                <summary>Invitation poster</summary>
+                <div class="poster">
+                  <p class="poster-title">First<br>Hello.</p>
+                  <p class="poster-invitation">New to campus?<br>Come with a question.</p>
+                  <p class="poster-location">Campus Commons<br>First week · 12–2 pm</p>
+                </div>
+              </details>
+              <details class="material" name="campaign-material">
+                <summary>Welcome message</summary>
+                <div class="welcome-message">
+                  <h5>Come say hello</h5>
+                  <p>Hi, welcome to campus! Drop by the Campus Commons any weekday this week, from noon to 2 pm. A student host can help you find your way, and you can stay for a chat if you like. No sign-up needed.</p>
+                </div>
+              </details>
+            </div>
           </article>
-          <article class="project glass" id="project-campaign" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0" hidden>
-            <h3>Campaigns</h3>
+          <article class="project glass" id="project-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
+            <h3>Research</h3>
             <p>Project materials coming soon.</p>
           </article>
           <article class="project glass" id="project-storytelling" role="tabpanel" aria-labelledby="tab-storytelling" tabindex="0" hidden>
@@ -137,16 +180,16 @@
 
     <footer class="footer content-width glass">
       <a class="wordmark" href="#top" aria-label="Ruyi, home">
-        <svg class="signature signature-mark" viewBox="0 0 256 124" aria-hidden="true">
-          <use href="#signature-r"/>
-          <use href="#signature-uyi"/>
-          <use href="#signature-dot"/>
-          <use href="#signature-finish"/>
+        <svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
         </svg>
       </a>
       <div class="footer-controls">
         <button class="glass-button" id="replay" type="button">Replay intro</button>
-        <button class="glass-button" id="motion" type="button" aria-pressed="true">Motion effects</button>
       </div>
       <a class="back-to-top" href="#top">Back to top</a>
     </footer>
