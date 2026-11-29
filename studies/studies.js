@@ -13,6 +13,7 @@ const header = document.querySelector('.header');
 const workIndex = document.querySelector('.work-index');
 const reader = document.querySelector('.reader');
 const about = document.querySelector('.about');
+const experience = document.querySelector('#experience');
 const navLinks = Array.from(header.querySelectorAll('nav a'));
 const tablist = document.querySelector('.case-tabs');
 const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
@@ -231,7 +232,9 @@ function updateScroll() {
   const work = compact.matches ? workIndex : reader;
   const current = about.getBoundingClientRect().top <= marker
     ? '#about'
-    : work.getBoundingClientRect().top <= marker ? '#work' : '';
+    : experience.getBoundingClientRect().top <= marker
+      ? '#experience'
+      : work.getBoundingClientRect().top <= marker ? '#work' : '';
 
   navLinks.forEach(link => {
     if (link.hash === current) link.setAttribute('aria-current', 'location');

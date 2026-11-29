@@ -15,7 +15,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(any-pointer: fine)');
 const compact = matchMedia('(max-width: 740px)');
 const nativeScrollMotion = CSS.supports('animation-timeline: scroll(root block)');
-const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+const tabs = Array.from(document.querySelectorAll('#work [role=tab]'));
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 const share = document.querySelector('#share');
 const shareStatus = document.querySelector('#share-status');

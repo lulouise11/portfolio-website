@@ -21,8 +21,10 @@
       if (!enabled || location.hash) delete root.dataset.intro;
     })();
   </script>
-  <link rel="stylesheet" href="studies.css?v=6">
-  <script src="studies.js?v=3" defer></script>
+  <link rel="stylesheet" href="studies.css?v=7">
+  <script src="studies.js?v=4" defer></script>
+  <link rel="stylesheet" href="../portfolio-sections.css">
+  <script src="../portfolio-sections.js" defer></script>
 </head>
 <body>
   <svg class="signature-source" width="0" height="0" aria-hidden="true">
@@ -79,7 +81,8 @@
           <use class="stroke-line" href="#signature-line"/>
         </svg></a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
+          <a href="#work">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
         </nav>
         <label class="design-select">
@@ -98,7 +101,7 @@
           <div class="welcome-copy enter">
             <h1 id="welcome-title"><span>Welcome to</span> <strong>Ruyi’s story</strong></h1>
             <p>International Communication Management student</p>
-            <a class="button primary" href="#work">View my work</a>
+            <a class="button primary" href="#work">View my projects</a>
           </div>
           <figure class="portrait enter">
             <img src="../assets/ruyi-editorial-print.webp" alt="Ruyi against a warm taupe studio backdrop" width="900" height="1125" fetchpriority="high">
@@ -106,7 +109,7 @@
         </section>
 
         <div class="work-index enter">
-          <h2 id="work-heading">Work</h2>
+          <h2 id="work-heading">Projects</h2>
           <div class="case-tabs" role="tablist" aria-labelledby="work-heading" aria-orientation="vertical">
             <button id="tab-case" role="tab" type="button" aria-selected="true" aria-controls="panel-case">Case study</button>
             <button id="tab-poster" role="tab" type="button" aria-selected="false" aria-controls="panel-poster" tabindex="-1">Invitation poster</button>
@@ -222,6 +225,34 @@
         </section>
       </div>
 
+      <section class="experience width" id="experience" aria-labelledby="experience-title" data-experience>
+        <h2 id="experience-title">Work Experience</h2>
+        <div class="experience-layout">
+          <div class="experience-tabs" role="tablist" aria-label="Work experience entries" aria-orientation="vertical">
+            <button id="experience-tab-1" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-1">Experience 1</button>
+            <button id="experience-tab-2" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-2" tabindex="-1">Experience 2</button>
+          </div>
+          <article class="experience-panel" id="experience-panel-1" role="tabpanel" aria-labelledby="experience-tab-1" tabindex="0">
+            <p class="experience-note">Placeholder entry</p>
+            <h3>Role title</h3>
+            <p class="experience-meta">Organization <span aria-hidden="true">·</span> Dates</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>Describe what the role involved and the work you were responsible for.</dd></div>
+              <div><dt>Highlight</dt><dd>Add a contribution, accomplishment, or something you learned.</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-2" role="tabpanel" aria-labelledby="experience-tab-2" tabindex="0" hidden>
+            <p class="experience-note">Placeholder entry</p>
+            <h3>Role title</h3>
+            <p class="experience-meta">Organization <span aria-hidden="true">·</span> Dates</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>Describe what the role involved and the work you were responsible for.</dd></div>
+              <div><dt>Highlight</dt><dd>Add a contribution, accomplishment, or something you learned.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
       <section class="about width" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
         <ul class="acrostic">
@@ -230,6 +261,7 @@
           <li><span class="visually-hidden">Yearning to create</span><span aria-hidden="true"><strong>Y</strong>earning to create</span></li>
           <li><span class="visually-hidden">Inspired by connection</span><span aria-hidden="true"><strong>I</strong>nspired by connection</span></li>
         </ul>
+        <div class="photo-gallery" aria-label="Photo gallery" role="group" data-photo-gallery></div>
       </section>
     </main>
 
@@ -251,5 +283,15 @@
       <p class="credit">Design inspired by Apple’s Liquid Glass.</p>
     </footer>
   </div>
+  <dialog class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-caption">
+    <button class="photo-close" type="button" autofocus>Close</button>
+    <figure>
+      <img class="photo-large" alt="">
+      <figcaption>
+        <h3 id="photo-title"></h3>
+        <p id="photo-caption"></p>
+      </figcaption>
+    </figure>
+  </dialog>
 </body>
 </html>
