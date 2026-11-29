@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-design="editorial" data-intro="playing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruyi’s international communication portfolio.">
+  <title>Ruyi — International Communication Portfolio</title>
+  <link rel="icon" href="../assets/ruyi-mark.svg">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      if (params.get('design') === 'desk') root.dataset.design = 'desk';
+      let preference = 'auto';
+      try { preference = localStorage.getItem('ruyi-motion') || 'auto'; } catch {}
+      const requested = params.get('motion');
+      if (requested === 'on' || requested === 'off') preference = requested;
+      root.dataset.motionMode = preference;
+      const enabled = preference === 'on' || (preference !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (!enabled || location.hash) delete root.dataset.intro;
+    })();
+  </script>
+  <link rel="stylesheet" href="studies.css">
+  <script src="studies.js" defer></script>
+</head>
+<body>
+  <svg class="signature-source" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="signature-lead" pathLength="1" d="M13 89 C28 89 49 79 62 64 C74 50 82 35 96 23 C107 13 124 9 136 17 C149 26 139 44 123 51 C110 58 99 60 86 59 C104 61 105 76 118 84 C129 91 141 82 151 71"/>
+      <path id="signature-stem" pathLength="1" d="M100 21 C85 41 77 64 64 88 C57 101 48 110 39 113"/>
+      <path id="signature-name" pathLength="1" d="M151 71 C156 65 159 60 161 56 C154 70 146 83 152 87 C159 91 171 78 179 65 C174 75 171 83 176 83 C183 83 193 72 200 60 C195 69 189 81 196 83 C203 85 215 72 222 58 C213 82 201 111 180 126 C163 138 151 134 159 124 C169 110 191 101 216 88 C230 80 240 68 245 58 C238 70 234 81 241 82 C248 83 256 75 265 70 C269 67 275 65 280 65"/>
+      <path id="signature-dot" pathLength="1" d="M250 45 Q253 44 256 44"/>
+      <path id="signature-line" pathLength="1" d="M184 115 C225 100 270 96 305 97 C324 98 337 101 350 95"/>
+    </defs>
+  </svg>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-photo"></div>
+    <div class="scene-light"></div>
+    <svg class="scene-star" viewBox="0 0 240 240">
+      <defs>
+        <linearGradient id="star-face" x1=".08" y1="0" x2=".85" y2="1">
+          <stop offset="0" stop-color="#fff0d9" stop-opacity=".63"/>
+          <stop offset=".35" stop-color="#d09566" stop-opacity=".12"/>
+          <stop offset=".68" stop-color="#ffdaad" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#c1875e" stop-opacity=".36"/>
+        </linearGradient>
+        <linearGradient id="star-rim" x1="0" y1="0" x2=".99" y2="1">
+          <stop offset="0" stop-color="#fff7e4" stop-opacity=".91"/>
+          <stop offset=".55" stop-color="#d29976" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#ffcea3" stop-opacity=".78"/>
+        </linearGradient>
+        <path id="rounded-star" d="M95.42 74.58 L113.14 31.64 Q120.00 15.00 126.86 31.64 L144.58 74.58 Q147.63 81.98 155.60 82.59 L201.91 86.17 Q219.86 87.55 206.16 99.22 L170.79 129.34 Q164.70 134.52 166.58 142.30 L177.49 187.45 Q181.72 204.95 166.38 195.52 L126.81 171.19 Q120.00 167.00 113.19 171.19 L73.62 195.52 Q58.28 204.95 62.51 187.45 L73.42 142.30 Q75.30 134.52 69.21 129.34 L33.84 99.22 Q20.14 87.55 38.09 86.17 L84.40 82.59 Q92.37 81.98 95.42 74.58 Z"/>
+      </defs>
+      <use href="#rounded-star" fill="url(#star-face)" stroke="url(#star-rim)" stroke-width="1.4"/>
+      <use href="#rounded-star" fill="none" stroke="url(#star-rim)" stroke-width="4" opacity=".3"/>
+    </svg>
+  </div>
+  <div class="intro" role="region" aria-label="Signature intro">
+    <svg class="signature signature-draw" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg>
+    <button type="button" class="button intro-skip">Skip intro</button>
+  </div>
+
+  <div id="page">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="header enter">
+      <div class="header-inner width">
+        <a href="#top" class="wordmark" aria-label="Ruyi, home"><svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg></a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+        </nav>
+        <label class="design-select">
+          <span class="visually-hidden">Design version</span>
+          <select id="design">
+            <option value="original">Original Boska</option>
+            <option value="editorial" selected>Editorial</option>
+            <option value="desk">Project Desk</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="portfolio width" id="top">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="welcome-copy enter">
+            <h1 id="welcome-title"><span>Welcome to</span> <strong>Ruyi’s story</strong></h1>
+            <p>International communication student</p>
+            <a class="button primary" href="#work">View my work</a>
+          </div>
+          <figure class="portrait enter">
+            <img src="../assets/ruyi-editorial.webp" alt="Portrait of Ruyi" width="900" height="1125" fetchpriority="high">
+          </figure>
+        </section>
+
+        <div class="work-index enter">
+          <h2 id="work-heading">Work</h2>
+          <div class="case-tabs" role="tablist" aria-labelledby="work-heading" aria-orientation="vertical">
+            <button id="tab-case" role="tab" type="button" aria-selected="true" aria-controls="panel-case">Case study</button>
+            <button id="tab-poster" role="tab" type="button" aria-selected="false" aria-controls="panel-poster" tabindex="-1">Invitation poster</button>
+            <button id="tab-message" role="tab" type="button" aria-selected="false" aria-controls="panel-message" tabindex="-1">Welcome message</button>
+            <button id="tab-map" role="tab" type="button" aria-selected="false" aria-controls="panel-map" tabindex="-1">Campus map</button>
+          </div>
+          <button type="button" class="text-control" id="share">Copy project link</button>
+          <span id="share-status" class="visually-hidden" role="status"></span>
+          <label id="share-fallback" hidden>Project link <input type="url" readonly></label>
+        </div>
+
+        <section class="reader enter" id="work" aria-labelledby="work-heading" tabindex="-1">
+          <article id="panel-case" class="panel case" role="tabpanel" aria-labelledby="tab-case" tabindex="0">
+            <div class="case-lead">
+              <div class="case-head">
+                <p class="project-type">Mock campaign</p>
+                <h3>First Hello</h3>
+                <p>A welcome campaign for international students arriving on campus.</p>
+                <button class="button primary" id="read-brief" type="button">Read the brief</button>
+              </div>
+              <div class="case-art" aria-hidden="true">
+                <div class="cover-map"><svg class="map-visual" viewBox="0 0 560 304" role="img" aria-label="A sample campus route from the main entrance to Campus Commons, passing the library">
+  <rect width="560" height="304" rx="18" fill="#f7ecd7"/>
+  <path d="M42 50h476 M42 251h476 M117 33v233 M292 33v233 M439 33v233" stroke="#ddc8a9" stroke-width="1"/>
+  <rect x="132" y="75" width="100" height="57" rx="5" fill="#e6d1b4"/>
+  <rect x="307" y="170" width="83" height="59" rx="5" fill="#e6d1b4"/>
+  <rect x="51" y="121" width="52" height="66" rx="5" fill="#e6d1b4"/>
+  <rect x="448" y="58" width="62" height="68" rx="5" fill="#b26445"/>
+  <path d="M91 225H168Q187 225 187 206V174Q187 155 206 155H441Q479 155 479 125V93" fill="none" stroke="#843522" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="91" cy="225" r="8" fill="#f7ecd7" stroke="#843522" stroke-width="3"/>
+  <circle cx="254" cy="155" r="8" fill="#f7ecd7" stroke="#843522" stroke-width="3"/>
+  <circle cx="479" cy="93" r="8" fill="#fff3dc"/>
+  <g fill="#46291d" font-size="18" font-weight="700" font-family="Boska, Georgia, serif">
+    <text x="50" y="258">Main entrance</text>
+    <text x="230" y="138">Library</text>
+    <text x="407" y="43">Campus Commons</text>
+  </g>
+</svg></div>
+                <div class="cover-poster"><div class="poster">
+  <p class="poster-title">First<br>Hello<span>.</span></p>
+  <p class="poster-line">New to campus?<br>Come with a question.</p>
+  <p class="poster-where">Campus Commons<br>Weekdays · noon–2 pm</p>
+</div></div>
+              </div>
+            </div>
+            <div class="case-details" id="brief" tabindex="-1">
+              <h4>The brief</h4>
+              <p>How do you make it easy to ask a question when you’ve just arrived and don’t know anyone yet?</p>
+              <h4>The idea</h4>
+              <p>A student-hosted drop-in at Campus Commons. The invitation gives students a place and a time. The welcome message explains what happens when they get there. The route card helps them find the door.</p>
+              <div class="case-actions" aria-label="Campaign materials">
+                <button class="button" type="button" data-open="poster">View poster</button>
+                <button class="button" type="button" data-open="message">Read message</button>
+                <button class="button" type="button" data-open="map">See route card</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="panel-poster" class="panel material" role="tabpanel" aria-labelledby="tab-poster" tabindex="0" hidden>
+            <div class="material-copy">
+              <h3>Invitation poster</h3>
+              <p>“Come with a question” gives someone a reason to walk in, even if they only have a few minutes between classes.</p>
+              <button class="text-control" type="button" data-open="case">Back to case study</button>
+            </div>
+            <div class="material-art"><div class="poster">
+  <p class="poster-title">First<br>Hello<span>.</span></p>
+  <p class="poster-line">New to campus?<br>Come with a question.</p>
+  <p class="poster-where">Campus Commons<br>Weekdays · noon–2 pm</p>
+</div></div>
+          </article>
+
+          <article id="panel-message" class="panel material" role="tabpanel" aria-labelledby="tab-message" tabindex="0" hidden>
+            <div class="material-copy">
+              <h3>Welcome message</h3>
+              <p>The message tells students where to go, who will be there, and when they can drop in.</p>
+              <button class="text-control" type="button" data-open="case">Back to case study</button>
+            </div>
+            <div class="message">
+              <h4>Come say hello</h4>
+              <p>Hi, welcome to campus!</p>
+              <p>Drop by Campus Commons any weekday this week, from noon to 2 pm. A student host can help you find your way. Stay for a chat if you like.</p>
+              <p>No sign-up needed.</p>
+            </div>
+          </article>
+
+          <article id="panel-map" class="panel material" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden>
+            <div class="material-copy">
+              <h3>Campus map</h3>
+              <p>The route uses the names students would see on campus signs and picks out the library as a landmark.</p>
+              <button class="text-control" type="button" data-open="case">Back to case study</button>
+            </div>
+            <figure class="route-card">
+              <svg class="map-visual" viewBox="0 0 560 304" role="img" aria-label="A sample campus route from the main entrance to Campus Commons, passing the library">
+  <rect width="560" height="304" rx="18" fill="#f7ecd7"/>
+  <path d="M42 50h476 M42 251h476 M117 33v233 M292 33v233 M439 33v233" stroke="#ddc8a9" stroke-width="1"/>
+  <rect x="132" y="75" width="100" height="57" rx="5" fill="#e6d1b4"/>
+  <rect x="307" y="170" width="83" height="59" rx="5" fill="#e6d1b4"/>
+  <rect x="51" y="121" width="52" height="66" rx="5" fill="#e6d1b4"/>
+  <rect x="448" y="58" width="62" height="68" rx="5" fill="#b26445"/>
+  <path d="M91 225H168Q187 225 187 206V174Q187 155 206 155H441Q479 155 479 125V93" fill="none" stroke="#843522" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="91" cy="225" r="8" fill="#f7ecd7" stroke="#843522" stroke-width="3"/>
+  <circle cx="254" cy="155" r="8" fill="#f7ecd7" stroke="#843522" stroke-width="3"/>
+  <circle cx="479" cy="93" r="8" fill="#fff3dc"/>
+  <g fill="#46291d" font-size="18" font-weight="700" font-family="Boska, Georgia, serif">
+    <text x="50" y="258">Main entrance</text>
+    <text x="230" y="138">Library</text>
+    <text x="407" y="43">Campus Commons</text>
+  </g>
+</svg>
+              <figcaption>From the main entrance, follow the walk past the library. The welcome table is just inside Campus Commons.</figcaption>
+            </figure>
+          </article>
+        </section>
+      </div>
+
+      <section class="about width" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <ul class="acrostic">
+          <li><span class="visually-hidden">Rooted in curiosity</span><span aria-hidden="true"><strong>R</strong>ooted in curiosity</span></li>
+          <li><span class="visually-hidden">Unbound by borders</span><span aria-hidden="true"><strong>U</strong>nbound by borders</span></li>
+          <li><span class="visually-hidden">Yearning to create</span><span aria-hidden="true"><strong>Y</strong>earning to create</span></li>
+          <li><span class="visually-hidden">Inspired by connection</span><span aria-hidden="true"><strong>I</strong>nspired by connection</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer width">
+      <a class="wordmark" href="#top" aria-label="Ruyi, home"><svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg></a>
+      <div class="footer-controls">
+        <button type="button" id="replay" class="button">Replay intro</button>
+        <button type="button" id="motion" class="button" aria-label="Motion" aria-pressed="true">
+          Motion <span id="motion-value" aria-hidden="true">on</span>
+        </button>
+      </div>
+      <a class="back" href="#top">Back to top</a>
+      <p class="credit">Design inspired by Apple’s Liquid Glass.</p>
+    </footer>
+  </div>
+</body>
+</html>
