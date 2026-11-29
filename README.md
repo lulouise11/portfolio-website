@@ -1,6 +1,6 @@
 # Ruyi’s portfolio
 
-The Design menu switches between Boska and Editorial. Both use Boska typography and a rounded five-point star. Editorial uses a transparent portrait and a vertical acrostic.
+The Design menu switches between Boska and Editorial. Both use Boska typography and a rounded five-point star. Editorial uses a framed portrait and a vertical acrostic.
 
 One continuous backdrop runs behind the page. The photograph, light, glass shape, and portrait move at separate speeds. Browsers with native scroll-linked animation use it for the background, and the site supplies a JavaScript fallback.
 
