@@ -554,7 +554,7 @@ main:focus, .reader:focus { outline: none; }
 }
 
 .poster::before {
-  inset: 18% -68% -78% 22%;
+  inset: 18% -76% -78% 53%;
   border: clamp(.72rem, 3vw, 1.8rem) solid #a95035;
   border-radius: 50%;
   transform: rotate(28deg);
@@ -894,7 +894,7 @@ main:focus, .reader:focus { outline: none; }
   [data-design="desk"] .welcome h1 { font-size: clamp(2.65rem, 9vw, 4.15rem); }
   .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-tabs button { font-size: 1.02rem; }
-  .reader { scroll-margin-top: calc(var(--header-offset) + 10.8rem); }
+  .reader { scroll-margin-top: calc(var(--header-offset) + 11.3rem); }
   .case-lead { grid-template-columns: 1fr; grid-template-areas: "heading" "art"; gap: .85rem; }
   .case-head { padding: .45rem .54rem 0; }
   [data-design="desk"] .case-head { display: block; padding: .45rem .54rem 0; }
