@@ -699,13 +699,13 @@ main:focus, .reader:focus { outline: none; }
   z-index: 10;
   inset: 0;
   place-items: center;
-  color: #ffc99a;
-  background: radial-gradient(ellipse at 61% 48%, #86462d73, transparent 58%), #251610;
+  color: var(--accent);
+  background: radial-gradient(ellipse at 61% 48%, #fff5e7, transparent 62%), var(--paper);
 }
 
 [data-intro="playing"] .intro { display: grid; animation: dismiss-intro 2.7s both; }
 
-.signature-draw { --pen: 1; width: min(77vw, 27rem); filter: drop-shadow(0 0 18px #eeaa5845); }
+.signature-draw { --pen: 1; width: min(77vw, 27rem); filter: drop-shadow(0 0 18px #a96c4230); }
 
 [data-intro="playing"] .signature-draw use {
   stroke-dasharray: 1 1;
@@ -723,10 +723,12 @@ main:focus, .reader:focus { outline: none; }
   left: 50%;
   bottom: 1.6rem;
   translate: -50% 0;
-  border-color: #ffc99a65;
-  color: #fff0e2;
-  background: #3c2218;
+  border-color: var(--rim);
+  color: var(--ink);
+  background: #fff2e3;
 }
+
+.intro-skip:hover { background-color: #f0dcc7; }
 
 @keyframes draw-ink {
   0% { opacity: 0; }
