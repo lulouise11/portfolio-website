@@ -95,10 +95,8 @@ document.addEventListener('keydown', event => {
 
 function syncLocation() {
   const url = new URL(location.href);
-  const version = url.searchParams.get('version');
   const project = url.searchParams.get('project');
-  edition.value = Array.from(edition.options).some(option => option.value === version) ? version : 'boska';
-  root.dataset.edition = edition.value;
+  edition.value = 'boska';
   openProject(Math.max(0, panels.findIndex(panel => panel.id === `project-${project}`)));
   scheduleScroll();
 }
@@ -127,12 +125,14 @@ function selectProject(index) {
 }
 
 edition.addEventListener('change', () => {
-  const url = new URL(location.href);
-  url.searchParams.set('version', edition.value);
-  history.pushState(null, '', url);
-  syncLocation();
+  if (edition.value !== 'editorial') return;
+  const url = new URL('studies/', location.href);
+  url.searchParams.set('design', 'editorial');
+  if (motionMode !== 'auto') url.searchParams.set('motion', motionMode);
+  location.assign(url.href);
 });
 window.addEventListener('popstate', syncLocation);
+window.addEventListener('pageshow', syncLocation);
 
 motion.addEventListener('click', () => {
   motionMode = motionEnabled() ? 'off' : 'on';

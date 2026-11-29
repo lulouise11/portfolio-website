@@ -11,7 +11,6 @@
     (() => {
       const root = document.documentElement;
       const params = new URLSearchParams(location.search);
-      if (params.get('design') === 'desk') root.dataset.design = 'desk';
       let preference = 'auto';
       try { preference = localStorage.getItem('ruyi-motion') || 'auto'; } catch {}
       const requested = params.get('motion');
@@ -22,8 +21,8 @@
       if (!enabled || location.hash) delete root.dataset.intro;
     })();
   </script>
-  <link rel="stylesheet" href="studies.css?v=2">
-  <script src="studies.js" defer></script>
+  <link rel="stylesheet" href="studies.css?v=3">
+  <script src="studies.js?v=3" defer></script>
 </head>
 <body>
   <svg class="signature-source" width="0" height="0" aria-hidden="true">
@@ -88,7 +87,6 @@
           <select id="design">
             <option value="original">Original Boska</option>
             <option value="editorial" selected>Editorial</option>
-            <option value="desk">Project Desk</option>
           </select>
         </label>
       </div>
@@ -99,11 +97,11 @@
         <section class="welcome" aria-labelledby="welcome-title">
           <div class="welcome-copy enter">
             <h1 id="welcome-title"><span>Welcome to</span> <strong>Ruyi’s story</strong></h1>
-            <p>International communication student</p>
+            <p>International Communication Management student</p>
             <a class="button primary" href="#work">View my work</a>
           </div>
           <figure class="portrait enter">
-            <img src="../assets/ruyi-editorial.webp" alt="Portrait of Ruyi" width="900" height="1125" fetchpriority="high">
+            <img src="../assets/ruyi-cutout.webp" alt="Portrait of Ruyi" width="643" height="1120" fetchpriority="high">
           </figure>
         </section>
 

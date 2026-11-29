@@ -1,6 +1,6 @@
 # Ruyi’s portfolio
 
-The Design menu compares three versions of Overlap. Boska pairs with a rounded five-point star, Zodiak with a sharp five-point star, and Satoshi with a folded glass ribbon. The three families use regular body copy and bold titles. Fontshare serves the webfonts. Zodiak and Satoshi are comparison fonts for the Canela and Urbane references.
+The Design menu switches between Boska and Editorial. Both use Boska typography and a rounded five-point star. Editorial uses a transparent portrait and a vertical acrostic.
 
 One continuous backdrop runs behind the page. The photograph, light, glass shape, and portrait move at separate speeds. Browsers with native scroll-linked animation use it for the background, and the site supplies a JavaScript fallback.
 

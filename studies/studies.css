@@ -41,27 +41,6 @@
   background: var(--paper);
 }
 
-[data-design="desk"] {
-  --paper: #2d1b15;
-  --ink: #fff0df;
-  --quiet: #e4c7b5;
-  --accent: #ffc18b;
-  --rim: #fbe1c640;
-  --glass: linear-gradient(148deg, #e7b08829, #5b332842 44%, #2c171393), #352017bb;
-  --rim-light: #fff0d442;
-  --shadow: 0 22px 56px #1107055e;
-  --button-ink: #351c12;
-  --button-color: #ffd2a7;
-  --button-hover: #ffe1c2;
-  --board: #62392c;
-  --board-shadow: #18090257;
-  --scene-opacity: .66;
-  --star-opacity: .63;
-  --star-left: 7%;
-  --star-top: -2%;
-  --star-travel: 22vw;
-  color-scheme: dark;
-}
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -139,10 +118,6 @@ main:focus, .reader:focus { outline: none; }
   transform: translate3d(0, var(--light-y, 0px), 0);
 }
 
-[data-design="desk"] .scene-light {
-  background: radial-gradient(ellipse at 79% 35%, #f398482e, transparent 44%),
-              radial-gradient(ellipse at 5% 66%, #cb69472c, transparent 48%);
-}
 
 .scene-star {
   top: var(--star-top);
@@ -206,10 +181,6 @@ main:focus, .reader:focus { outline: none; }
   backdrop-filter: blur(20px) saturate(130%);
 }
 
-[data-design="desk"] .header-inner {
-  border-radius: 999px;
-  padding-inline: clamp(.7rem, 2vw, 1.4rem);
-}
 
 .wordmark, .header nav a, .back {
   display: inline-flex;
@@ -331,24 +302,20 @@ main:focus, .reader:focus { outline: none; }
 
 .portrait {
   justify-self: center;
-  width: min(100%, 19rem);
+  width: min(100%, 23rem);
+  height: clamp(17rem, 31vw, 25rem);
   margin-inline: auto;
-  padding: .42rem;
-  border: 1px solid var(--rim);
-  border-radius: 8rem 8rem 1.35rem 1.35rem;
-  background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--rim-light), 0 20px 48px #5e2a222e;
-  transform: translate3d(0, var(--portrait-offset), 0) rotate(5deg);
+  transform: translate3d(0, var(--portrait-offset), 0);
 }
 
 .portrait img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1.07;
-  border-radius: 7.63rem 7.63rem 1.03rem 1.03rem;
-  object-fit: cover;
-  object-position: 50% 30%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(9px 9px 14px #58332024);
+  mask-image: linear-gradient(#000 84%, transparent 100%);
 }
 
 .button {
@@ -677,8 +644,8 @@ main:focus, .reader:focus { outline: none; }
 
 .acrostic {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .65rem 1.05rem;
+  grid-template-columns: 1fr;
+  gap: .3rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -716,72 +683,16 @@ main:focus, .reader:focus { outline: none; }
 .back { justify-self: end; font-size: .98rem; }
 .credit { grid-column: 1 / -1; justify-self: center; color: var(--quiet); font-size: .85rem; }
 
-[data-design="desk"] .portfolio {
-  grid-template-columns: minmax(15rem, .92fr) minmax(0, 2.17fr);
-  grid-template-areas: "welcome reader" "index reader";
-  grid-template-rows: auto 1fr;
-  padding-top: clamp(1.3rem, 3.2vw, 3.4rem);
-}
 
-[data-design="desk"] .welcome {
-  display: block;
-  min-height: 0;
-  padding: 0 0 .6rem;
-}
 
-[data-design="desk"] .welcome-copy { padding-top: clamp(5.65rem, 10vw, 7rem); }
-[data-design="desk"] .welcome h1 { font-size: clamp(3.05rem, 5.35vw, 5.5rem); }
 
-[data-design="desk"] .portrait {
-  position: absolute;
-  top: .05rem;
-  right: .35rem;
-  width: clamp(6.4rem, 11.2vw, 9.8rem);
-  padding: .32rem;
-  border-radius: 50%;
-  transform: translate3d(0, var(--portrait-offset), 0) rotate(7deg);
-}
 
-[data-design="desk"] .portrait img { border-radius: 50%; aspect-ratio: 1.15; }
-[data-design="desk"] .welcome-copy > p { margin-top: .9rem; }
-[data-design="desk"] .welcome-copy .button { margin-top: .8rem; }
 
-[data-design="desk"] .work-index { padding-top: .9rem; }
-[data-design="desk"] .work-index h2 { font-size: clamp(2.25rem, 4vw, 3.7rem); }
-[data-design="desk"] .case-tabs { margin-top: .7rem; }
 
-[data-design="desk"] .panel {
-  height: clamp(36rem, 83svh, 49rem);
-  padding: clamp(.7rem, 2.4vw, 1.6rem);
-}
 
-[data-design="desk"] .case-lead {
-  grid-template-columns: 1fr;
-  grid-template-areas: "heading" "art";
-  gap: 1rem;
-}
 
-[data-design="desk"] .case-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  padding: clamp(.65rem, 2.4vw, 1.65rem) 1.1rem 0;
-}
 
-[data-design="desk"] .project-type { grid-column: 1 / -1; }
-[data-design="desk"] .case-head h3 { font-size: clamp(3.4rem, 6.9vw, 6.9rem); }
-[data-design="desk"] .case-head p:not(.project-type) { max-width: 36ch; }
-[data-design="desk"] .case-head .button { grid-column: 2; grid-row: 2 / 4; margin: 0 0 .16rem .55rem; }
-[data-design="desk"] .case-art { min-height: clamp(17.75rem, 30vw, 27rem); }
-[data-design="desk"] .cover-poster { left: 23%; width: min(38%, 15.15rem); top: 6%; }
-[data-design="desk"] .cover-map { right: 15%; width: min(52%, 24rem); top: 36%; }
-[data-design="desk"] .material { padding: clamp(1rem, 3vw, 2.2rem); }
 
-[data-design="desk"] .about { grid-template-columns: minmax(15rem, .92fr) minmax(0, 2.17fr); }
-[data-design="desk"] .acrostic { display: block; padding-inline: clamp(1rem, 3vw, 2rem); border: 1px solid var(--rim); border-radius: 1.45rem; background: var(--glass); }
-[data-design="desk"] .acrostic li { padding-block: .7rem; }
-[data-design="desk"] .acrostic li:last-child { border-bottom: 0; }
-[data-design="desk"] .footer { border-radius: 1.65rem; }
 
 .intro {
   display: none;
@@ -844,7 +755,7 @@ main:focus, .reader:focus { outline: none; }
 
 @media (max-width: 880px) {
   :root { --page-edge: clamp(.85rem, 4vw, 2.5rem); --header-offset: 5.25rem; }
-  .portfolio, [data-design="desk"] .portfolio {
+  .portfolio {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "welcome" "index" "reader";
     grid-template-rows: auto;
@@ -854,14 +765,10 @@ main:focus, .reader:focus { outline: none; }
 
   .welcome { min-height: 0; padding-block: clamp(2.1rem, 5.5vw, 3.5rem) 1.6rem; }
   .welcome h1 { font-size: clamp(3.05rem, 9.25vw, 6.5rem); }
-  .portrait { width: min(100%, 15rem); }
+  .portrait { height: clamp(10rem, 33vw, 18.5rem); }
   .welcome-copy > p { margin-top: .85rem; }
   .welcome-copy .button { margin-top: .84rem; }
 
-  [data-design="desk"] .welcome { padding: .7rem 0 1.25rem; }
-  [data-design="desk"] .welcome-copy { padding-top: 1.7rem; padding-right: min(26vw, 10rem); }
-  [data-design="desk"] .welcome h1 { font-size: clamp(2.9rem, 8.5vw, 6.1rem); }
-  [data-design="desk"] .portrait { top: 1.65rem; width: clamp(6rem, 19vw, 10rem); }
 
   .work-index { padding-top: .75rem; }
   .work-index h2 { font-size: clamp(2.75rem, 7.5vw, 4.25rem); }
@@ -874,31 +781,26 @@ main:focus, .reader:focus { outline: none; }
   }
 
   .case-tabs button { padding: .32rem .28rem; text-align: center; }
-  .panel, [data-design="desk"] .panel { height: auto; overflow: visible; }
+  .panel { height: auto; overflow: visible; }
   .reader { scroll-margin-top: calc(var(--header-offset) + 8.4rem); }
   .case-details { scroll-margin-top: var(--header-offset); }
-  .about, [data-design="desk"] .about { grid-template-columns: 1fr; gap: .85rem; }
+  .about { grid-template-columns: 1fr; gap: .85rem; }
 }
 
 @media (max-width: 535px) {
   .header-inner { gap: .18rem; padding-inline: .46rem; }
-  [data-design="desk"] .header-inner { padding-inline: .49rem; }
   .header nav a { font-size: .94rem; padding-inline: .45rem; }
   .design-select select { font-size: .92rem; padding-inline: .49rem 1.35rem; }
   .design-select::after { right: .59rem; }
   .welcome { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: .5rem; }
   .welcome h1 { font-size: clamp(2.62rem, 10vw, 4.2rem); }
   .welcome-copy > p { max-width: 24ch; line-height: 1.16; }
-  .portrait { padding: .23rem; border-radius: 4rem 4rem .75rem .75rem; }
-  .portrait img { border-radius: 3.81rem 3.81rem .6rem .6rem; }
-  [data-design="desk"] .welcome h1 { font-size: clamp(2.65rem, 9vw, 4.15rem); }
   .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-tabs button { font-size: 1.02rem; }
   .reader { scroll-margin-top: calc(var(--header-offset) + 11.3rem); }
   .case-lead { grid-template-columns: 1fr; grid-template-areas: "heading" "art"; gap: .85rem; }
   .case-head { padding: .45rem .54rem 0; }
-  [data-design="desk"] .case-head { display: block; padding: .45rem .54rem 0; }
-  .case-head .button, [data-design="desk"] .case-head .button { margin-top: .8rem; }
+  .case-head .button .button { margin-top: .8rem; }
   .case-art { min-height: 16.7rem; }
   .cover-poster { left: 12%; }
   .cover-map { right: 4%; }

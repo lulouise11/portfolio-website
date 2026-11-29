@@ -124,9 +124,7 @@ function setPanel(index) {
 
 function syncLocation() {
   const parameters = new URLSearchParams(location.search);
-  const design = parameters.get('design') === 'desk' ? 'desk' : 'editorial';
-  root.dataset.design = design;
-  designSelect.value = design;
+  designSelect.value = 'editorial';
   const selected = panels.findIndex(panel => panel.id === `panel-${parameters.get('project')}`);
   setPanel(Math.max(0, selected));
   scheduleScroll();
@@ -141,10 +139,6 @@ designSelect.addEventListener('change', () => {
     return;
   }
 
-  const url = new URL(location.href);
-  url.searchParams.set('design', designSelect.value);
-  history.pushState(null, '', url);
-  syncLocation();
 });
 window.addEventListener('popstate', syncLocation);
 window.addEventListener('pageshow', syncLocation);
@@ -250,11 +244,10 @@ function updateScroll() {
   }
 
   if (!nativeParallax) {
-    const starTravel = root.dataset.design === 'desk' ? .22 : -.19;
     scene.style.setProperty('--scene-x', `${progress * window.innerWidth * -.08}px`);
     scene.style.setProperty('--scene-y', `${progress * viewport * -.67}px`);
     scene.style.setProperty('--light-y', `${progress * viewport * .23}px`);
-    scene.style.setProperty('--star-x', `${progress * window.innerWidth * starTravel}px`);
+    scene.style.setProperty('--star-x', `${progress * window.innerWidth * -.19}px`);
     scene.style.setProperty('--star-y', `${progress * viewport * .53}px`);
     scene.style.setProperty('--star-tilt', `${-11 + progress * 31}deg`);
   }
