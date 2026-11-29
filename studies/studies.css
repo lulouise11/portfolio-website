@@ -273,7 +273,7 @@ main:focus, .reader:focus { outline: none; }
   grid-area: welcome;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, .68fr);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
   align-items: center;
   gap: clamp(.6rem, 4vw, 4rem);
   min-height: clamp(22rem, 35vw, 29rem);
@@ -302,7 +302,7 @@ main:focus, .reader:focus { outline: none; }
 
 .portrait {
   justify-self: center;
-  width: min(100%, 18.75rem);
+  width: min(100%, 23.5rem);
   margin-inline: auto;
   padding: clamp(.28rem, .8vw, .65rem);
   border: 1px solid #92705a38;
@@ -764,7 +764,7 @@ main:focus, .reader:focus { outline: none; }
 
   .welcome { min-height: 0; padding-block: clamp(2.1rem, 5.5vw, 3.5rem) 1.6rem; }
   .welcome h1 { font-size: clamp(3.05rem, 9.25vw, 6.5rem); }
-  .portrait { width: min(100%, 15.5rem); }
+  .portrait { width: min(100%, 20rem); }
   .welcome-copy > p { margin-top: .85rem; }
   .welcome-copy .button { margin-top: .84rem; }
 
@@ -791,8 +791,8 @@ main:focus, .reader:focus { outline: none; }
   .header nav a { font-size: .94rem; padding-inline: .45rem; }
   .design-select select { font-size: .92rem; padding-inline: .49rem 1.35rem; }
   .design-select::after { right: .59rem; }
-  .welcome { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: .5rem; }
-  .welcome h1 { font-size: clamp(2.62rem, 10vw, 4.2rem); }
+  .welcome { grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: .5rem; }
+  .welcome h1 { font-size: clamp(2.15rem, 9.4vw, 4.2rem); }
   .welcome-copy > p { max-width: 24ch; line-height: 1.16; }
   .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-tabs button { font-size: 1.02rem; }
