@@ -54,6 +54,10 @@ function playIntro(returnFocus) {
   introReturnFocus = returnFocus;
   root.dataset.intro = 'playing';
   page.inert = true;
+  if (motionEnabled() && window.scrollY < hero.offsetHeight / 2) {
+    page.classList.remove('entered');
+    page.classList.add('awaiting-entry');
+  }
   introTimer = setTimeout(finishIntro, 4200);
   if (returnFocus) introSkip.focus({ preventScroll: true });
 }
@@ -65,6 +69,10 @@ function finishIntro(restoreFocus = false) {
   introTimer = undefined;
   delete root.dataset.intro;
   page.inert = false;
+  if (page.classList.contains('awaiting-entry')) {
+    page.classList.remove('awaiting-entry');
+    if (motionEnabled()) page.classList.add('entered');
+  }
   if (restoreFocus || focusWasInIntro) {
     (introReturnFocus ?? main).focus({ preventScroll: true });
   }
@@ -76,6 +84,11 @@ intro.addEventListener('animationend', event => {
 });
 introSkip.addEventListener('click', () => finishIntro(true));
 replay.addEventListener('click', () => playIntro(replay));
+page.addEventListener('animationend', event => {
+  if (event.animationName === 'enter-page' && event.target.classList.contains('enter-actions')) {
+    page.classList.remove('entered');
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && root.dataset.intro) finishIntro(true);
 });
@@ -84,7 +97,7 @@ function syncLocation() {
   const url = new URL(location.href);
   const version = url.searchParams.get('version');
   const project = url.searchParams.get('project');
-  edition.value = Array.from(edition.options).some(option => option.value === version) ? version : 'overlap';
+  edition.value = Array.from(edition.options).some(option => option.value === version) ? version : 'boska';
   root.dataset.edition = edition.value;
   openProject(Math.max(0, panels.findIndex(panel => panel.id === `project-${project}`)));
   scheduleScroll();
@@ -212,11 +225,11 @@ function updateScroll() {
     scene.style.setProperty('--scene-y', `${progress * viewportHeight * -.86}px`);
     scene.style.setProperty('--scene-x', `${progress * window.innerWidth * -.08}px`);
     scene.style.setProperty('--light-y', `${progress * viewportHeight * .21}px`);
-    scene.style.setProperty('--reflection-x', `${progress * window.innerWidth * -.76}px`);
-    scene.style.setProperty('--reflection-y', `${progress * viewportHeight * .34}px`);
+    scene.style.setProperty('--form-x', `${progress * window.innerWidth * -.18}px`);
+    scene.style.setProperty('--form-y', `${progress * viewportHeight * .59}px`);
+    scene.style.setProperty('--form-turn', `${13 - progress * 41}deg`);
   }
   hero.style.setProperty('--photo-y', `${heroDistance * .115}px`);
-  hero.style.setProperty('--panorama-y', `${Math.min(24, heroDistance * .045)}px`);
 }
 
 function scheduleScroll() {
