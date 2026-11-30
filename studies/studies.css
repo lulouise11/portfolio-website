@@ -24,8 +24,6 @@
   --button-ink: #fff2e2;
   --button-color: #522b1f;
   --button-hover: #713e2b;
-  --board: #d9b9a2;
-  --board-shadow: #632c1e2e;
   --scene-opacity: .14;
   --star-opacity: .61;
   --star-left: 47%;
@@ -425,211 +423,10 @@ main:focus, .reader:focus { outline: none; }
 
 .panel {
   min-width: 0;
-  height: clamp(30rem, 76svh, 42rem);
-  padding: clamp(.7rem, 2.6vw, 2rem);
   border-radius: inherit;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #b1785b transparent;
 }
 
 .panel:focus-visible { outline-offset: -4px; }
-
-.case-lead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
-  grid-template-areas: "art heading";
-  align-items: center;
-  gap: clamp(1rem, 3.7vw, 3.1rem);
-}
-
-.case-head { grid-area: heading; padding: .5rem .5rem .5rem 0; }
-
-.project-type {
-  color: var(--accent);
-  font-size: .96rem;
-  font-weight: 700;
-}
-
-.case-head h3, .material h3 {
-  margin-block: .17em .27em;
-  font-weight: 700;
-  font-size: clamp(2.7rem, 5.7vw, 5.45rem);
-  letter-spacing: -.054em;
-  line-height: .84;
-}
-
-.case-head > p:not(.project-type), .material-copy > p {
-  max-width: 28ch;
-  color: var(--quiet);
-}
-
-.case-head .button { margin-top: 1.25rem; }
-
-.case-art {
-  grid-area: art;
-  position: relative;
-  min-height: clamp(17.25rem, 30vw, 24rem);
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid var(--rim);
-  border-radius: clamp(.7rem, 2.2vw, 1.5rem);
-  background: radial-gradient(ellipse at 56% 24%, #ffe7b96e, transparent 55%),
-              linear-gradient(135deg, #a04f362b, transparent), var(--board);
-  box-shadow: inset 0 1px 0 var(--rim-light);
-}
-
-.cover-poster, .cover-map { position: absolute; }
-
-.cover-poster {
-  z-index: 1;
-  top: 9%;
-  left: 12%;
-  width: min(48%, 13.4rem);
-  transform: rotate(-9deg);
-  box-shadow: 0 12px 26px var(--board-shadow);
-}
-
-.cover-map {
-  top: 46%;
-  right: 6%;
-  width: min(68%, 20rem);
-  transform: rotate(12deg);
-  box-shadow: 0 12px 36px var(--board-shadow);
-}
-
-.poster {
-  position: relative;
-  display: grid;
-  align-content: space-between;
-  isolation: isolate;
-  min-height: 24rem;
-  gap: 1rem;
-  padding: clamp(1rem, 4vw, 2.35rem);
-  overflow: hidden;
-  color: #3c2118;
-  background: #f1c483;
-  border: 1px solid #f8dab1;
-}
-
-.poster::before, .poster::after {
-  position: absolute;
-  z-index: -1;
-  content: "";
-  pointer-events: none;
-}
-
-.poster::before {
-  inset: 18% -76% -78% 53%;
-  border: clamp(.72rem, 3vw, 1.8rem) solid #a95035;
-  border-radius: 50%;
-  transform: rotate(28deg);
-}
-
-.poster::after {
-  top: 55%;
-  right: 10%;
-  width: .85rem;
-  height: .85rem;
-  border-radius: 50%;
-  background: #793422;
-  box-shadow: 0 0 0 5px #f1c483;
-}
-
-.poster-title {
-  font-size: clamp(3.25rem, 9.3vw, 7.6rem);
-  font-weight: 700;
-  letter-spacing: -.07em;
-  line-height: .75;
-}
-
-.poster-title span { color: #873d28; }
-
-.poster-line {
-  font-weight: 700;
-  font-size: clamp(1.03rem, 2vw, 1.4rem);
-  line-height: 1.07;
-}
-
-.poster-where {
-  width: max-content;
-  max-width: 100%;
-  padding: .24rem .34rem;
-  background: #f1c483;
-  font-size: 1rem;
-  line-height: 1.14;
-}
-
-.cover-poster .poster {
-  min-height: 0;
-  aspect-ratio: .79;
-  padding: .58rem .64rem;
-  gap: .4rem;
-}
-
-.cover-poster .poster-title { font-size: clamp(2.04rem, 4vw, 3.8rem); }
-.cover-poster .poster-line { font-size: clamp(.67rem, 1.3vw, .98rem); }
-.cover-poster .poster-where { padding: .12rem; font-size: clamp(.59rem, 1vw, .83rem); }
-.cover-poster .poster::before { border-width: clamp(.42rem, 1.4vw, .86rem); }
-.cover-poster .poster::after { width: .46rem; height: .46rem; box-shadow: 0 0 0 3px #f1c483; }
-
-.map-visual { display: block; width: 100%; height: auto; }
-.cover-map .map-visual { border-radius: .23rem; }
-
-.case-details {
-  margin-top: clamp(1.1rem, 3vw, 2.1rem);
-  padding: clamp(1.1rem, 2.2vw, 1.65rem) clamp(.3rem, 1vw, .95rem) .65rem;
-  border-top: 1px solid var(--rim);
-  scroll-margin-top: .7rem;
-}
-
-.case-details h4, .message h4 {
-  margin-bottom: .3rem;
-  font-size: clamp(1.5rem, 2.7vw, 2.18rem);
-  font-weight: 700;
-  letter-spacing: -.035em;
-  line-height: 1;
-}
-
-.case-details p { max-width: 54ch; color: var(--quiet); }
-.case-details h4:not(:first-child) { margin-top: 1.15rem; }
-
-.case-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .48rem;
-  margin-top: 1.1rem;
-}
-
-.material {
-  display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
-  gap: clamp(1rem, 3vw, 2.2rem);
-  align-content: start;
-  align-items: start;
-  padding: clamp(1.15rem, 3.6vw, 2.65rem);
-}
-
-.material h3 { font-size: clamp(2.18rem, 4vw, 3.75rem); }
-.material-copy .text-control { margin-top: .58rem; }
-
-.material-art, .message, .route-card {
-  overflow: hidden;
-  border: 1px solid var(--rim);
-  border-radius: .55rem;
-}
-
-.material-art { max-width: 25rem; box-shadow: 0 9px 24px var(--board-shadow); }
-
-.message, .route-card {
-  color: #3e261c;
-  background: #fff3e3;
-}
-
-.message { padding: clamp(1rem, 3vw, 2.1rem); }
-.message p { margin-top: .78rem; }
-.route-card .map-visual { margin: .7rem auto 0; width: calc(100% - 1.4rem); }
-.route-card figcaption { padding: .8rem 1.08rem 1.02rem; font-size: 1rem; }
 
 .about {
   display: grid;
@@ -782,9 +579,7 @@ main:focus, .reader:focus { outline: none; }
   }
 
   .case-tabs button { padding: .32rem .28rem; text-align: center; }
-  .panel { height: auto; overflow: visible; }
   .reader { scroll-margin-top: calc(var(--header-offset) + 8.4rem); }
-  .case-details { scroll-margin-top: var(--header-offset); }
   .about { grid-template-columns: 1fr; gap: .85rem; }
 }
 
@@ -799,13 +594,6 @@ main:focus, .reader:focus { outline: none; }
   .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-tabs button { font-size: 1.02rem; }
   .reader { scroll-margin-top: calc(var(--header-offset) + 11.3rem); }
-  .case-lead { grid-template-columns: 1fr; grid-template-areas: "heading" "art"; gap: .85rem; }
-  .case-head { padding: .45rem .54rem 0; }
-  .case-head .button .button { margin-top: .8rem; }
-  .case-art { min-height: 16.7rem; }
-  .cover-poster { left: 12%; }
-  .cover-map { right: 4%; }
-  .material { grid-template-columns: 1fr; gap: .75rem; }
   .acrostic { grid-template-columns: 1fr; gap: .12rem; }
   .footer { grid-template-columns: 1fr 1fr; gap: .12rem .45rem; }
   .footer-controls { grid-column: 1 / -1; grid-row: 2; }

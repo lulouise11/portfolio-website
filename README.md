@@ -6,6 +6,6 @@ One continuous backdrop runs behind the page. The photograph, light, glass shape
 
 When motion is on, the signature draws on each full page load, then the hero elements appear in sequence. Visitors can skip the intro or replay it from the footer. The Motion button shows the current setting. Use `?version=boska&motion=on` to open the review with motion enabled.
 
-Work opens on **First Hello**, a labeled mock welcome campaign. The project reader includes a cover, brief, invitation poster, and welcome message. The tabs support arrow keys, Home and End. Copied project links open the selected tab.
+Projects features four projects from Ruyi’s CV. Work Experience covers her three internships. Both tab lists support arrow keys, Home and End. Copied project links open the selected project.
 
 To preview locally, run `python3 -m http.server 4174` from the repository root.

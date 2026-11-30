@@ -107,7 +107,6 @@ prefersReduced.addEventListener('change', () => {
 });
 
 function setPanel(index) {
-  const changed = currentPanel !== index;
   currentPanel = index;
   tabs.forEach((tab, tabIndex) => {
     const active = tabIndex === index;
@@ -116,7 +115,6 @@ function setPanel(index) {
     panels[tabIndex].hidden = !active;
   });
 
-  if (changed) panels[index].scrollTop = 0;
   clearTimeout(shareTimer);
   share.textContent = 'Copy project link';
   shareStatus.textContent = '';
@@ -176,30 +174,6 @@ tabs.forEach((tab, index) => {
 
 compact.addEventListener('change', updateTabDirection);
 updateTabDirection();
-
-document.querySelectorAll('[data-open]').forEach(button => {
-  button.addEventListener('click', () => {
-    const target = panels.findIndex(panel => panel.id === `panel-${button.dataset.open}`);
-    selectPanel(target);
-    panels[target].focus({ preventScroll: true });
-    if (compact.matches) {
-      reader.scrollIntoView({ block: 'start', behavior: motionEnabled() ? 'smooth' : 'auto' });
-    }
-  });
-});
-
-document.querySelector('#read-brief').addEventListener('click', () => {
-  const brief = document.querySelector('#brief');
-  const panel = panels[0];
-  const behavior = motionEnabled() ? 'smooth' : 'auto';
-  brief.focus({ preventScroll: true });
-  if (compact.matches) {
-    brief.scrollIntoView({ block: 'start', behavior });
-  } else {
-    const top = brief.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
-    panel.scrollTo({ top, behavior });
-  }
-});
 
 share.addEventListener('click', async () => {
   const url = new URL(location.href);

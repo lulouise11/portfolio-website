@@ -28,9 +28,9 @@
     })();
   </script>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="overlap.css?v=3">
-  <script defer src="overlap.js?v=3"></script>
-  <link rel="stylesheet" href="portfolio-sections.css">
+  <link rel="stylesheet" href="overlap.css?v=4">
+  <script defer src="overlap.js?v=4"></script>
+  <link rel="stylesheet" href="portfolio-sections.css?v=2">
   <script src="portfolio-sections.js" defer></script>
 </head>
 <body>
@@ -136,51 +136,46 @@
           <button class="glass-button" id="share" type="button">Copy project link</button>
         </div>
         <div class="workspace">
-          <div class="tabs glass" role="tablist" aria-label="Project categories" aria-orientation="vertical">
-            <button id="tab-campaign" role="tab" aria-selected="true" aria-controls="project-campaign">Campaigns</button>
-            <button id="tab-research" role="tab" aria-selected="false" aria-controls="project-research" tabindex="-1">Research</button>
-            <button id="tab-storytelling" role="tab" aria-selected="false" aria-controls="project-storytelling" tabindex="-1">Storytelling</button>
+          <div class="tabs glass" role="tablist" aria-label="Projects" aria-orientation="vertical">
+            <button id="tab-uninovis" type="button" role="tab" aria-selected="true" aria-controls="project-uninovis">UNINOVIS</button>
+            <button id="tab-cid" type="button" role="tab" aria-selected="false" aria-controls="project-cid" tabindex="-1">The Hague CID</button>
+            <button id="tab-fear-of-the-unknown" type="button" role="tab" aria-selected="false" aria-controls="project-fear-of-the-unknown" tabindex="-1">Fear of the unknown</button>
+            <button id="tab-biu-tea" type="button" role="tab" aria-selected="false" aria-controls="project-biu-tea" tabindex="-1">Biu! Tea</button>
           </div>
-          <article class="project glass case" id="project-campaign" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0">
-            <div class="case-cover">
-              <img src="assets/first-hello.webp" alt="Three students talking over a campus map in a common room" width="1440" height="960" loading="lazy">
-              <div class="case-intro">
-                <p class="case-label">Mock project</p>
-                <h3>First Hello</h3>
-                <p>A welcome campaign for international students.</p>
-                <button class="glass-button read-case" id="read-case" type="button" aria-controls="case-overview">Read case study</button>
-              </div>
-            </div>
-            <div class="case-body" id="case-overview" tabindex="-1">
-              <h4>The brief</h4>
-              <p>Give new international students one easy place to ask a question or meet someone in their first week on campus.</p>
-              <h4>The idea</h4>
-              <p>A student-hosted drop-in at the Campus Commons. The poster points people to a place they can find. The follow-up message tells them what to expect when they arrive.</p>
-              <h4>Campaign materials</h4>
-              <details class="material" name="campaign-material" open>
-                <summary>Invitation poster</summary>
-                <div class="poster">
-                  <p class="poster-title">First<br>Hello.</p>
-                  <p class="poster-invitation">New to campus?<br>Come with a question.</p>
-                  <p class="poster-location">Campus Commons<br>First week · 12–2 pm</p>
-                </div>
-              </details>
-              <details class="material" name="campaign-material">
-                <summary>Welcome message</summary>
-                <div class="welcome-message">
-                  <h5>Come say hello</h5>
-                  <p>Hi, welcome to campus! Drop by the Campus Commons any weekday this week, from noon to 2 pm. A student host can help you find your way, and you can stay for a chat if you like. No sign-up needed.</p>
-                </div>
-              </details>
+          <article class="project glass portfolio-project" id="project-uninovis" role="tabpanel" aria-labelledby="tab-uninovis" tabindex="0">
+            <p class="project-meta">Sep 2026–Jan 2027 (expected) <span aria-hidden="true">·</span> Project member</p>
+            <h3>UNINOVIS Communication Research and Consulting</h3>
+            <p class="project-summary">Our team studies how students and other stakeholders communicate within UNINOVIS, a university alliance spanning eight countries, and how the alliance can explain its purpose more consistently.</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>I contribute to questionnaire design, student interviews and the analysis of qualitative and quantitative findings. We use the KAB model and Uses and Gratifications Theory to study audience awareness, information needs and media preferences.</p></div>
+              <div><h4>Recommendations</h4><p>I work with teammates from different cultural backgrounds to turn our findings into communication recommendations with measurable objectives.</p></div>
             </div>
           </article>
-          <article class="project glass" id="project-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
-            <h3>Research</h3>
-            <p>Project materials coming soon.</p>
+          <article class="project glass portfolio-project" id="project-cid" role="tabpanel" aria-labelledby="tab-cid" tabindex="0" hidden>
+            <p class="project-meta">Feb–Jun 2026 <span aria-hidden="true">·</span> Project member</p>
+            <h3>The Hague Central Innovation District</h3>
+            <p class="project-summary">Our team explored how the Central Innovation District (CID) could explain its role more clearly and engage potential partners.</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>I spoke with representatives from HSD Campus, The Hague Tech and The Hague Humanity Hub to understand their priorities. I used qualitative research and audience analysis to identify what potential partners needed to know, then helped develop key messages and ways to reach them.</p></div>
+              <div><h4>Recognition</h4><p>I received a Certificate of Completion from the Municipality of The Hague.</p></div>
+            </div>
           </article>
-          <article class="project glass" id="project-storytelling" role="tabpanel" aria-labelledby="tab-storytelling" tabindex="0" hidden>
-            <h3>Storytelling</h3>
-            <p>Project materials coming soon.</p>
+          <article class="project glass portfolio-project" id="project-fear-of-the-unknown" role="tabpanel" aria-labelledby="tab-fear-of-the-unknown" tabindex="0" hidden>
+            <p class="project-meta">Sep 2025–Jan 2026 <span aria-hidden="true">·</span> Project member</p>
+            <h3>Fear of the unknown</h3>
+            <p class="project-summary">An interactive installation developed for a digital art exhibition.</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>I researched European art history to inform the concept. As part of the team, I helped plan, design and build the installation using modelling techniques and Java-based programming in Processing.</p></div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-biu-tea" role="tabpanel" aria-labelledby="tab-biu-tea" tabindex="0" hidden>
+            <p class="project-meta">Feb–Jun 2025 <span aria-hidden="true">·</span> Project member</p>
+            <h3>Biu! Tea Brand Repositioning</h3>
+            <p class="project-summary">Our team explored how Biu! Tea could clarify its brand positioning and connect with its target consumers.</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>I researched the market and how consumers perceived the brand. I used Design Thinking to examine the brand’s relationship with its audience and helped rethink its brand archetype.</p></div>
+              <div><h4>Creative direction</h4><p>I helped turn those insights into creative concepts and media recommendations, exploring how storytelling, visuals and content could express the new positioning.</p></div>
+            </div>
           </article>
         </div>
         <p class="visually-hidden" id="share-status" role="status"></p>
@@ -191,25 +186,35 @@
         <h2 id="experience-title">Work Experience</h2>
         <div class="experience-layout">
           <div class="experience-tabs" role="tablist" aria-label="Work experience entries" aria-orientation="vertical">
-            <button id="experience-tab-1" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-1">Experience 1</button>
-            <button id="experience-tab-2" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-2" tabindex="-1">Experience 2</button>
+            <button id="experience-tab-budbear" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-budbear">BudBear</button>
+            <button id="experience-tab-xiamenair" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-xiamenair" tabindex="-1">XiamenAir</button>
+            <button id="experience-tab-jiangxi" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-jiangxi" tabindex="-1">Jiangxi TV</button>
           </div>
-          <article class="experience-panel" id="experience-panel-1" role="tabpanel" aria-labelledby="experience-tab-1" tabindex="0">
-            <p class="experience-note">Placeholder entry</p>
-            <h3>Role title</h3>
-            <p class="experience-meta">Organization <span aria-hidden="true">·</span> Dates</p>
+          <article class="experience-panel" id="experience-panel-budbear" role="tabpanel" aria-labelledby="experience-tab-budbear" tabindex="0">
+            <p class="experience-note">BudBear Culture Media Co., Ltd.</p>
+            <h3>IP Planning Intern</h3>
+            <p class="experience-meta">Aug 2026–Present</p>
             <dl class="experience-details">
-              <div><dt>Responsibilities</dt><dd>Describe what the role involved and the work you were responsible for.</dd></div>
-              <div><dt>Highlight</dt><dd>Add a contribution, accomplishment, or something you learned.</dd></div>
+              <div><dt>Responsibilities</dt><dd>I contribute to IP development and creative planning for Bailong, an AI-generated short drama. I also help develop the plot and edit content.</dd></div>
+              <div><dt>Highlight</dt><dd>I develop Bailong’s character concept and visual identity, drawing on the original design of Bailongma, the White Dragon Horse. The series reached a popularity score of about 11.47 million on Hongguo (红果).</dd></div>
             </dl>
           </article>
-          <article class="experience-panel" id="experience-panel-2" role="tabpanel" aria-labelledby="experience-tab-2" tabindex="0" hidden>
-            <p class="experience-note">Placeholder entry</p>
-            <h3>Role title</h3>
-            <p class="experience-meta">Organization <span aria-hidden="true">·</span> Dates</p>
+          <article class="experience-panel" id="experience-panel-xiamenair" role="tabpanel" aria-labelledby="experience-tab-xiamenair" tabindex="0" hidden>
+            <p class="experience-note">XiamenAir Marketing Committee</p>
+            <h3>Marketing Management Intern</h3>
+            <p class="experience-meta">Jun–Aug 2026</p>
             <dl class="experience-details">
-              <div><dt>Responsibilities</dt><dd>Describe what the role involved and the work you were responsible for.</dd></div>
-              <div><dt>Highlight</dt><dd>Add a contribution, accomplishment, or something you learned.</dd></div>
+              <div><dt>Responsibilities</dt><dd>I researched competitors’ routes and social media strategies, and looked at passengers’ interests and travel needs.</dd></div>
+              <div><dt>Highlight</dt><dd>I helped plan the launch promotion for the Xiamen–London Heathrow route. I developed content ideas about the benefits of the direct flight, designed posters and helped create and publish promotional posts on Rednote (Xiaohongshu).</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-jiangxi" role="tabpanel" aria-labelledby="experience-tab-jiangxi" tabindex="0" hidden>
+            <p class="experience-note">Jiangxi Broadcasting and Television Station</p>
+            <h3>Media Intern</h3>
+            <p class="experience-meta">Jun–Aug 2025</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>At the Network Audio-Visual Center, I tracked unauthorized use of the station’s programmes on domestic and international platforms and helped get infringing content removed.</dd></div>
+              <div><dt>Highlight</dt><dd>I helped edit Jin Video’s “Blood Hero Formation Plan” blood donation programme and videos featuring intangible cultural heritage techniques. I also assisted with filming a reading programme for People’s Liberation Army Day.</dd></div>
             </dl>
           </article>
         </div>

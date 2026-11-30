@@ -102,7 +102,6 @@ function syncLocation() {
 }
 
 function openProject(index) {
-  const projectChanged = selectedProject !== index;
   selectedProject = index;
   tabs.forEach((tab, tabIndex) => {
     const active = tabIndex === index;
@@ -110,7 +109,6 @@ function openProject(index) {
     tab.tabIndex = active ? 0 : -1;
     panels[tabIndex].hidden = !active;
   });
-  if (projectChanged) panels[index].scrollTop = 0;
   shareFallback.hidden = true;
   share.textContent = 'Copy project link';
   shareStatus.textContent = '';
@@ -193,14 +191,6 @@ share.addEventListener('click', async () => {
     shareInput.select();
     shareStatus.textContent = 'The project link is ready to copy.';
   }
-});
-
-const overview = document.querySelector('#case-overview');
-document.querySelector('#read-case').addEventListener('click', () => {
-  const project = overview.closest('article');
-  const top = overview.getBoundingClientRect().top - project.getBoundingClientRect().top + project.scrollTop;
-  overview.focus({ preventScroll: true });
-  project.scrollTo({ top, behavior: motionEnabled() ? 'smooth' : 'auto' });
 });
 
 function updateScroll() {
