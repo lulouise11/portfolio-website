@@ -85,12 +85,12 @@
   });
   window.addEventListener('blur', hidePointer);
 
-  const tiles = projectMedia.map(media => {
-    const { src, title, caption, video } = media;
+  const tiles = projectMedia.filter(media => !media.video).map(media => {
+    const { src, title } = media;
     const tile = document.createElement('button');
     tile.className = 'gallery-tile';
     tile.type = 'button';
-    tile.setAttribute('aria-label', `${video ? 'Play' : 'Open'} ${title}`);
+    tile.setAttribute('aria-label', `Open ${title}`);
     tile.setAttribute('aria-haspopup', 'dialog');
     if (src) {
       const photo = document.createElement('img');
@@ -98,18 +98,7 @@
       photo.alt = '';
       photo.loading = 'lazy';
       photo.decoding = 'async';
-      if (video) watchVideoThumbnail(photo);
       tile.append(photo);
-    }
-    if (video) {
-      tile.classList.add('gallery-tile--video');
-      const tileTitle = document.createElement('span');
-      tileTitle.className = 'video-tile-title';
-      tileTitle.textContent = caption;
-      const playIcon = document.createElement('span');
-      playIcon.className = 'play-icon';
-      playIcon.setAttribute('aria-hidden', 'true');
-      tile.append(tileTitle, playIcon);
     }
     tile.addEventListener('click', () => openMedia(media, tile));
     return tile;
