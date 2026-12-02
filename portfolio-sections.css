@@ -131,7 +131,7 @@
 }
 
 .project-figure { margin: 0; min-width: 0; }
-.project-figure:only-child { grid-column: 1 / -1; }
+.project-figure-wide, .project-figure:only-child { grid-column: 1 / -1; }
 
 .project-photo {
   display: block;
