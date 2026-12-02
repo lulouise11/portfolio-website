@@ -10,26 +10,37 @@
   let activeButton;
   let zoom;
 
-  // One record per gallery slot. Replace its image and caption when the originals arrive.
-  const photos = Array.from({ length: 24 }, (_, index) => ({
-    file: `placeholder-${index + 1}.webp`,
+  const projectPhotos = Array.from(document.querySelectorAll('.project-photo'), button => {
+    const image = button.querySelector('img');
+    const photo = {
+      src: image.src,
+      alt: image.alt,
+      title: button.closest('figure').querySelector('figcaption').textContent.trim(),
+      caption: button.closest('article').querySelector('h3').textContent.trim()
+    };
+    button.addEventListener('click', () => openPhoto(photo, button));
+    return photo;
+  });
+  const placeholders = Array.from({ length: Math.max(0, 24 - projectPhotos.length) }, (_, index) => ({
+    src: new URL(`placeholder-${index + 1}.webp`, base),
+    alt: '',
     title: `Photo ${index + 1}`,
     caption: 'Placeholder caption for this photo.'
   }));
+  const photos = [...projectPhotos, ...placeholders];
 
   function canAnimate() {
     return document.documentElement.dataset.motion !== 'off' && !reducedMotion.matches;
   }
 
-  const tiles = photos.map(({ file, title }, index) => {
+  const tiles = photos.map(({ src, title }) => {
     const tile = document.createElement('button');
     const photo = document.createElement('img');
     tile.className = 'gallery-tile';
     tile.type = 'button';
-    tile.setAttribute('aria-label', `Open ${title.toLowerCase()}`);
+    tile.setAttribute('aria-label', `Open ${title}`);
     tile.setAttribute('aria-haspopup', 'dialog');
-    tile.dataset.photoIndex = index;
-    photo.src = new URL(file, base);
+    photo.src = src;
     photo.alt = '';
     photo.loading = 'lazy';
     photo.decoding = 'async';
@@ -39,6 +50,9 @@
     return tile;
   });
   gallery.append(...tiles);
+  tiles.forEach((tile, index) => {
+    tile.addEventListener('click', () => openPhoto(photos[index], tile));
+  });
 
   gallery.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !canAnimate()) return;
@@ -56,14 +70,12 @@
     tile.style.removeProperty('--tilt-y');
   });
 
-  gallery.addEventListener('click', event => {
-    const tile = event.target.closest('.gallery-tile');
-    if (!tile) return;
-    const { file, title, caption } = photos[Number(tile.dataset.photoIndex)];
-    largePhoto.src = new URL(file, base);
+  function openPhoto({ src, alt, title, caption }, trigger) {
+    largePhoto.src = src;
+    largePhoto.alt = alt;
     photoTitle.textContent = title;
     photoCaption.textContent = caption;
-    activeButton = tile;
+    activeButton = trigger;
     dialog.showModal();
     if (canAnimate()) {
       zoom = largePhoto.animate([
@@ -71,7 +83,7 @@
         { transform: 'scale(1)', opacity: 1 }
       ], { duration: 320, easing: 'cubic-bezier(.16, 1, .3, 1)' });
     }
-  });
+  }
 
   dialog.querySelector('.photo-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
