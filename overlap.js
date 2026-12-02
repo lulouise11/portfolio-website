@@ -44,7 +44,7 @@ function syncMotion() {
   motionState.textContent = enabled ? 'on' : 'off';
   if (!enabled) {
     finishIntro();
-    clearPointer();
+    resetPortraitLean();
   }
   scheduleScroll();
 }
@@ -229,8 +229,7 @@ function scheduleScroll() {
 window.addEventListener('scroll', scheduleScroll, { passive: true });
 window.addEventListener('resize', scheduleScroll);
 
-function clearPointer() {
-  scene.classList.remove('pointer-active');
+function resetPortraitLean() {
   portrait.style.removeProperty('--lean-x');
   portrait.style.removeProperty('--lean-y');
 }
@@ -240,13 +239,10 @@ hero.addEventListener('pointermove', event => {
   const bounds = hero.getBoundingClientRect();
   const x = event.clientX - bounds.left;
   const y = event.clientY - bounds.top;
-  scene.style.setProperty('--pointer-x', `${event.clientX}px`);
-  scene.style.setProperty('--pointer-y', `${event.clientY}px`);
   portrait.style.setProperty('--lean-x', `${(0.5 - y / bounds.height) * 9}deg`);
   portrait.style.setProperty('--lean-y', `${(x / bounds.width - 0.5) * 11}deg`);
-  scene.classList.add('pointer-active');
 });
-hero.addEventListener('pointerleave', clearPointer);
+hero.addEventListener('pointerleave', resetPortraitLean);
 
 syncLocation();
 syncMotion();

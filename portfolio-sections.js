@@ -1,5 +1,6 @@
 (() => {
   const gallery = document.querySelector('[data-photo-gallery]');
+  const pointerLight = document.querySelector('.pointer-light');
   const dialog = document.querySelector('.photo-dialog');
   const largePhoto = dialog.querySelector('.photo-large');
   const photoTitle = dialog.querySelector('#photo-title');
@@ -32,6 +33,44 @@
   function canAnimate() {
     return document.documentElement.dataset.motion !== 'off' && !reducedMotion.matches;
   }
+
+  let pointerFrame;
+  let pointerIdleTimer;
+  let pointerX;
+  let pointerY;
+
+  function paintPointer() {
+    pointerFrame = undefined;
+    pointerLight.style.setProperty('--pointer-x', `${pointerX}px`);
+    pointerLight.style.setProperty('--pointer-y', `${pointerY}px`);
+    pointerLight.classList.add('is-active');
+    clearTimeout(pointerIdleTimer);
+    pointerIdleTimer = setTimeout(hidePointer, 700);
+  }
+
+  function hidePointer() {
+    if (pointerFrame !== undefined) cancelAnimationFrame(pointerFrame);
+    pointerFrame = undefined;
+    clearTimeout(pointerIdleTimer);
+    pointerLight.classList.remove('is-active');
+  }
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !canAnimate()) return;
+    if (event.target instanceof HTMLIFrameElement) {
+      hidePointer();
+      return;
+    }
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame === undefined) pointerFrame = requestAnimationFrame(paintPointer);
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', hidePointer);
+  document.addEventListener('pointerout', event => {
+    if (!event.relatedTarget || event.relatedTarget instanceof HTMLIFrameElement) hidePointer();
+  });
+  window.addEventListener('blur', hidePointer);
 
   const tiles = photos.map(({ src, title }) => {
     const tile = document.createElement('button');

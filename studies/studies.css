@@ -99,7 +99,7 @@ main:focus, .reader:focus { outline: none; }
   pointer-events: none;
 }
 
-.scene-photo, .scene-light, .scene-star, .scene::after { position: absolute; }
+.scene-photo, .scene-light, .scene-star { position: absolute; }
 
 .scene-photo {
   inset: -12% -14% -85%;
@@ -127,16 +127,6 @@ main:focus, .reader:focus { outline: none; }
   transform: translate3d(var(--star-x, 0px), var(--star-y, 0px), 0) rotate(var(--star-tilt, -11deg));
   will-change: transform;
 }
-
-.scene::after {
-  inset: 0;
-  content: "";
-  opacity: 0;
-  background: radial-gradient(circle 230px at var(--cursor-x, 50%) var(--cursor-y, 50%), #fff0c441, transparent);
-  transition: opacity .2s;
-}
-
-[data-motion="on"] .scene.pointer-active::after { opacity: 1; }
 
 @supports (animation-timeline: scroll(root block)) {
   [data-motion="on"] .scene-photo {
@@ -548,7 +538,7 @@ main:focus, .reader:focus { outline: none; }
 :root[data-motion="off"] { scroll-behavior: auto; }
 [data-motion="off"] :is(.scene-photo, .scene-light) { transform: none; }
 [data-motion="off"] .scene-star { transform: rotate(-11deg); }
-[data-motion="off"] .button, [data-motion="off"] .scene::after { transition: none; }
+[data-motion="off"] .button { transition: none; }
 [data-motion="off"] .entered .enter { animation: none; }
 
 @media (max-width: 880px) {
@@ -603,6 +593,5 @@ main:focus, .reader:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="on"]) { scroll-behavior: auto; }
   :root:not([data-motion]) .intro { display: none; }
-  :root:not([data-motion="on"]) :is(.entered .enter, .button),
-  :root:not([data-motion="on"]) .scene::after { animation: none; transition: none; }
+  :root:not([data-motion="on"]) :is(.entered .enter, .button) { animation: none; transition: none; }
 }

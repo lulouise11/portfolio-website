@@ -24,7 +24,6 @@ const shareFallback = document.querySelector('#share-fallback');
 const shareInput = shareFallback.querySelector('input');
 const compact = matchMedia('(max-width: 880px)');
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
-const usesPointer = matchMedia('(any-pointer: fine)');
 const nativeParallax = CSS.supports('animation-timeline: scroll(root block)');
 
 let motionMode = root.dataset.motionMode || 'auto';
@@ -43,7 +42,6 @@ function syncMotion() {
   root.dataset.motion = enabled ? 'on' : 'off';
   motionButton.setAttribute('aria-pressed', String(enabled));
   motionValue.textContent = enabled ? 'on' : 'off';
-  if (!enabled) scene.classList.remove('pointer-active');
   scheduleScroll();
 }
 
@@ -238,14 +236,6 @@ function scheduleScroll() {
 
 window.addEventListener('scroll', scheduleScroll, { passive: true });
 window.addEventListener('resize', scheduleScroll);
-
-welcome.addEventListener('pointermove', event => {
-  if (!motionEnabled() || !usesPointer.matches || event.pointerType === 'touch') return;
-  scene.style.setProperty('--cursor-x', `${event.clientX}px`);
-  scene.style.setProperty('--cursor-y', `${event.clientY}px`);
-  scene.classList.add('pointer-active');
-});
-welcome.addEventListener('pointerleave', () => scene.classList.remove('pointer-active'));
 
 syncLocation();
 syncMotion();
