@@ -23,8 +23,8 @@
   </script>
   <link rel="stylesheet" href="studies.css?v=9">
   <script src="studies.js?v=6" defer></script>
-  <link rel="stylesheet" href="../portfolio-sections.css?v=5">
-  <script src="../portfolio-sections.js?v=3" defer></script>
+  <link rel="stylesheet" href="../portfolio-sections.css?v=6">
+  <script src="../portfolio-sections.js?v=4" defer></script>
 </head>
 <body>
   <svg class="signature-source" width="0" height="0" aria-hidden="true">
@@ -191,6 +191,16 @@
             <div class="project-details">
               <div><h4>My contribution</h4><p>I researched European art history to inform the concept. As part of the team, I helped plan, design and build the installation using modelling techniques and Java-based programming in Processing.</p></div>
             </div>
+            <div class="project-media">
+              <figure class="project-figure project-video-figure">
+                <a class="project-video" href="https://youtube.com/shorts/WZyQ6lyH07c?feature=share" data-youtube-id="WZyQ6lyH07c" aria-label="Play Fear of the Unknown installation video" aria-haspopup="dialog">
+                  <img src="https://i.ytimg.com/vi/WZyQ6lyH07c/maxres2.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                  <span class="play-icon" aria-hidden="true"></span>
+                  <span class="video-tile-title" aria-hidden="true">Fear of the Unknown</span>
+                </a>
+                <figcaption>Fear of the Unknown installation video</figcaption>
+              </figure>
+            </div>
           </article>
           <article class="panel portfolio-project" id="panel-biu-tea" role="tabpanel" aria-labelledby="tab-biu-tea" tabindex="0" hidden>
             <p class="project-meta">Feb–Jun 2025 <span aria-hidden="true">·</span> Project member</p>
@@ -276,7 +286,7 @@
           <li><span class="visually-hidden">Yearning to create</span><span aria-hidden="true"><strong>Y</strong>earning to create</span></li>
           <li><span class="visually-hidden">Inspired by connection</span><span aria-hidden="true"><strong>I</strong>nspired by connection</span></li>
         </ul>
-        <div class="photo-gallery" aria-label="Photo gallery" role="group" data-photo-gallery></div>
+        <div class="photo-gallery" aria-label="Project media gallery" role="group" data-photo-gallery></div>
       </section>
     </main>
 
@@ -301,10 +311,12 @@
   <dialog class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-caption">
     <button class="photo-close" type="button" autofocus>Close</button>
     <figure>
-      <img class="photo-large" alt="">
+      <img class="photo-large" alt="" hidden>
+      <div class="video-player" hidden></div>
       <figcaption>
         <h3 id="photo-title"></h3>
         <p id="photo-caption"></p>
+        <a class="photo-video-link" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
       </figcaption>
     </figure>
   </dialog>

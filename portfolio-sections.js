@@ -3,35 +3,48 @@
   const pointerLight = document.querySelector('.pointer-light');
   const dialog = document.querySelector('.photo-dialog');
   const largePhoto = dialog.querySelector('.photo-large');
+  const videoPlayer = dialog.querySelector('.video-player');
+  const videoLink = dialog.querySelector('.photo-video-link');
   const photoTitle = dialog.querySelector('#photo-title');
   const photoCaption = dialog.querySelector('#photo-caption');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const narrowScreen = matchMedia('(max-width: 740px)');
-  const base = new URL('assets/gallery/', document.currentScript.src);
-  let activeButton;
+  let activeTrigger;
   let zoom;
 
-  const projectPhotos = Array.from(document.querySelectorAll('.project-photo'), button => {
-    const image = button.querySelector('img');
-    const photo = {
-      src: image.src,
-      alt: image.alt,
-      title: button.closest('figure').querySelector('figcaption').textContent.trim(),
-      caption: button.closest('article').querySelector('h3').textContent.trim()
+  const projectMedia = Array.from(document.querySelectorAll('.project-photo, .project-video'), trigger => {
+    const image = trigger.querySelector('img');
+    const youtubeId = trigger.dataset.youtubeId;
+    const media = {
+      src: image?.src,
+      alt: image?.alt,
+      title: trigger.closest('figure').querySelector('figcaption').textContent.trim(),
+      caption: trigger.closest('article').querySelector('h3').textContent.trim()
     };
-    button.addEventListener('click', () => openPhoto(photo, button));
-    return photo;
-  });
-  const placeholders = Array.from({ length: Math.max(0, 24 - projectPhotos.length) }, (_, index) => ({
-    src: new URL(`placeholder-${index + 1}.webp`, base),
-    alt: '',
-    title: `Photo ${index + 1}`,
-    caption: 'Placeholder caption for this photo.'
-  }));
-  const photos = [...projectPhotos, ...placeholders];
+    if (trigger.matches('.project-video')) {
+      if (!/^[\w-]{11}$/.test(youtubeId ?? '')) return null;
+      if (image) watchVideoThumbnail(image);
+      media.video = { youtubeId, href: trigger.href };
+      trigger.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openMedia(media, trigger);
+      });
+    } else {
+      trigger.addEventListener('click', () => openMedia(media, trigger));
+    }
+    return media;
+  }).filter(Boolean);
 
   function canAnimate() {
     return document.documentElement.dataset.motion !== 'off' && !reducedMotion.matches;
+  }
+
+  function watchVideoThumbnail(image) {
+    function hideBrokenThumbnail() { image.hidden = true; }
+    image.addEventListener('error', hideBrokenThumbnail, { once: true });
+    if (image.complete && !image.naturalWidth) hideBrokenThumbnail();
   }
 
   let pointerFrame;
@@ -72,26 +85,36 @@
   });
   window.addEventListener('blur', hidePointer);
 
-  const tiles = photos.map(({ src, title }) => {
+  const tiles = projectMedia.map(media => {
+    const { src, title, caption, video } = media;
     const tile = document.createElement('button');
-    const photo = document.createElement('img');
     tile.className = 'gallery-tile';
     tile.type = 'button';
-    tile.setAttribute('aria-label', `Open ${title}`);
+    tile.setAttribute('aria-label', `${video ? 'Play' : 'Open'} ${title}`);
     tile.setAttribute('aria-haspopup', 'dialog');
-    photo.src = src;
-    photo.alt = '';
-    photo.loading = 'lazy';
-    photo.decoding = 'async';
-    photo.width = 254;
-    photo.height = 254;
-    tile.append(photo);
+    if (src) {
+      const photo = document.createElement('img');
+      photo.src = src;
+      photo.alt = '';
+      photo.loading = 'lazy';
+      photo.decoding = 'async';
+      if (video) watchVideoThumbnail(photo);
+      tile.append(photo);
+    }
+    if (video) {
+      tile.classList.add('gallery-tile--video');
+      const tileTitle = document.createElement('span');
+      tileTitle.className = 'video-tile-title';
+      tileTitle.textContent = caption;
+      const playIcon = document.createElement('span');
+      playIcon.className = 'play-icon';
+      playIcon.setAttribute('aria-hidden', 'true');
+      tile.append(tileTitle, playIcon);
+    }
+    tile.addEventListener('click', () => openMedia(media, tile));
     return tile;
   });
   gallery.append(...tiles);
-  tiles.forEach((tile, index) => {
-    tile.addEventListener('click', () => openPhoto(photos[index], tile));
-  });
 
   gallery.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !canAnimate()) return;
@@ -109,14 +132,29 @@
     tile.style.removeProperty('--tilt-y');
   });
 
-  function openPhoto({ src, alt, title, caption }, trigger) {
-    largePhoto.src = src;
-    largePhoto.alt = alt;
+  function openMedia({ src, alt, title, caption, video }, trigger) {
+    if (dialog.open) return;
     photoTitle.textContent = title;
     photoCaption.textContent = caption;
-    activeButton = trigger;
+    activeTrigger = trigger;
+    largePhoto.hidden = Boolean(video);
+    videoPlayer.hidden = !video;
+    videoLink.hidden = !video;
+    if (video) {
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&playsinline=1`;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      videoPlayer.replaceChildren(frame);
+      videoLink.href = video.href;
+    } else {
+      largePhoto.src = src;
+      largePhoto.alt = alt;
+    }
     dialog.showModal();
-    if (canAnimate()) {
+    if (!video && canAnimate()) {
       zoom = largePhoto.animate([
         { transform: 'scale(.82)', opacity: .55 },
         { transform: 'scale(1)', opacity: 1 }
@@ -132,8 +170,13 @@
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     zoom?.cancel();
-    activeButton?.focus({ preventScroll: true });
+    videoPlayer.replaceChildren();
+    videoPlayer.hidden = true;
+    videoLink.hidden = true;
+    videoLink.removeAttribute('href');
+    activeTrigger?.focus({ preventScroll: true });
   });
 
   const experience = document.querySelector('[data-experience]');
