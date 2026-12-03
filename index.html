@@ -6,6 +6,7 @@
   <meta name="description" content="Ruyi’s international communication portfolio.">
   <meta name="theme-color" content="#25130f">
   <title>Ruyi — International Communication Portfolio</title>
+  <link rel="alternate" hreflang="zh-CN" href="zh/">
   <link rel="icon" href="assets/ruyi-mark.svg">
   <script>
     // Choose the motion mode before the first paint, so the intro never flashes in late.
@@ -28,10 +29,10 @@
     })();
   </script>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="overlap.css?v=5">
-  <script defer src="overlap.js?v=5"></script>
-  <link rel="stylesheet" href="portfolio-sections.css?v=7">
-  <script src="portfolio-sections.js?v=5" defer></script>
+  <link rel="stylesheet" href="overlap.css?v=6">
+  <script defer src="overlap.js?v=6"></script>
+  <link rel="stylesheet" href="portfolio-sections.css?v=8">
+  <script src="portfolio-sections.js?v=6" defer></script>
 </head>
 <body>
   <svg class="signature-source" width="0" height="0" aria-hidden="true">
@@ -101,10 +102,10 @@
         <div class="page-progress" aria-hidden="true"></div>
       </nav>
       <label class="edition glass">
-        <span class="visually-hidden">Design version</span>
-        <select id="edition">
-          <option value="boska">Boska</option>
-          <option value="editorial">Editorial</option>
+        <span class="visually-hidden">Language</span>
+        <select id="language">
+          <option value="en" lang="en" selected>English</option>
+          <option value="zh" lang="zh-CN">中文</option>
         </select>
       </label>
     </header>
@@ -118,7 +119,7 @@
             <div class="hero-actions enter enter-actions">
               <a class="cta glass-button" href="#work">View my projects</a>
               <button class="glass-button motion-toggle" id="motion" type="button" aria-label="Motion" aria-pressed="true">
-                Motion <span id="motion-state" aria-hidden="true">on</span>
+                Motion <span id="motion-state" aria-hidden="true" data-on="on" data-off="off">on</span>
               </button>
             </div>
           </div>
@@ -133,7 +134,7 @@
       <section class="work content-width" id="work" aria-labelledby="work-title">
         <div class="section-top">
           <h2 id="work-title">Projects</h2>
-          <button class="glass-button" id="share" type="button">Copy project link</button>
+          <button class="glass-button" id="share" type="button" data-copied="Link copied" data-copied-status="Project link copied." data-ready-status="The project link is ready to copy.">Copy project link</button>
         </div>
         <div class="workspace">
           <div class="tabs glass" role="tablist" aria-label="Projects" aria-orientation="vertical">
@@ -218,6 +219,32 @@
                 </a>
                 <figcaption>Fear of the Unknown installation video</figcaption>
               </figure>
+              <div class="project-photos project-process">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Enlarge Installation concept">
+                    <img src="assets/projects/fear-installation-concept.webp" alt="Concept rendering of a streetlamp casting a pool of light in a dark exhibition space." width="1500" height="844" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Installation concept</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Enlarge Three-lamp Blender model">
+                    <img src="assets/projects/fear-three-lamp-model.webp" alt="Three streetlamps arranged on a plane in Blender." width="1400" height="890" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Three-lamp Blender model</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Enlarge Single-lamp Blender model">
+                    <img src="assets/projects/fear-single-lamp-model.webp" alt="A single streetlamp model and its light cone in Blender." width="258" height="154" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Single-lamp Blender model</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Enlarge Cardboard mock-up">
+                    <img src="assets/projects/fear-cardboard-mockup.webp" alt="A miniature streetlamp inside the physical cardboard mock-up." width="166" height="137" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Cardboard mock-up</figcaption>
+                </figure>
+              </div>
             </div>
           </article>
           <article class="project glass portfolio-project" id="project-biu-tea" role="tabpanel" aria-labelledby="tab-biu-tea" tabindex="0" hidden>
@@ -267,14 +294,15 @@
             <button id="experience-tab-budbear" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-budbear">BudBear</button>
             <button id="experience-tab-xiamenair" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-xiamenair" tabindex="-1">XiamenAir</button>
             <button id="experience-tab-jiangxi" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-jiangxi" tabindex="-1">Jiangxi TV</button>
+            <button id="experience-tab-cinemasia" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-cinemasia" tabindex="-1">CinemAsia</button>
           </div>
           <article class="experience-panel" id="experience-panel-budbear" role="tabpanel" aria-labelledby="experience-tab-budbear" tabindex="0">
             <p class="experience-note">BudBear Culture Media Co., Ltd.</p>
             <h3>IP Planning Intern</h3>
-            <p class="experience-meta">Aug 2026–Present</p>
+            <p class="experience-meta">Aug 2026–Sep 2026</p>
             <dl class="experience-details">
-              <div><dt>Responsibilities</dt><dd>I contribute to IP development and creative planning for Bailong, an AI-generated short drama. I also help develop the plot and edit content.</dd></div>
-              <div><dt>Highlight</dt><dd>I develop Bailong’s character concept and visual identity, drawing on the original design of Bailongma, the White Dragon Horse. The series reached a popularity score of about 11.47 million on Hongguo.</dd></div>
+              <div><dt>Responsibilities</dt><dd>I contributed to IP development and creative planning for Bailong, an AI-generated short drama. I also helped develop the plot and edit content.</dd></div>
+              <div><dt>Highlight</dt><dd>I developed Bailong’s character concept and visual identity, drawing on the original design of Bailongma, the White Dragon Horse. The series reached a popularity score of about 11.47 million on Hongguo.</dd></div>
             </dl>
           </article>
           <article class="experience-panel" id="experience-panel-xiamenair" role="tabpanel" aria-labelledby="experience-tab-xiamenair" tabindex="0" hidden>
@@ -295,6 +323,15 @@
               <div><dt>Highlight</dt><dd>I helped edit Jin Video’s “Blood Hero Formation Plan” blood donation programme and videos featuring intangible cultural heritage techniques. I also assisted with filming a reading programme for People’s Liberation Army Day.</dd></div>
             </dl>
           </article>
+          <article class="experience-panel" id="experience-panel-cinemasia" role="tabpanel" aria-labelledby="experience-tab-cinemasia" tabindex="0" hidden>
+            <p class="experience-note">The 20th CinemAsia Film Festival</p>
+            <h3>Host Volunteer</h3>
+            <p class="experience-meta">Mar 2024</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>I welcomed and directed audiences, checked tickets, handed out ballots and answered questions about event arrangements.</dd></div>
+              <div><dt>Highlight</dt><dd>I managed and tallied more than 500 audience voting records to determine the award winners.</dd></div>
+            </dl>
+          </article>
         </div>
       </section>
 
@@ -306,7 +343,7 @@
           <li><span class="visually-hidden">Yearning to create</span><span class="line" aria-hidden="true"><strong>Y</strong>earning to create</span></li>
           <li><span class="visually-hidden">Inspired by connection</span><span class="line" aria-hidden="true"><strong>I</strong>nspired by connection</span></li>
         </ul>
-        <div class="photo-gallery" aria-label="Project media gallery" role="group" data-photo-gallery></div>
+        <div class="photo-gallery" aria-label="Project media gallery" role="group" data-photo-gallery data-open-label="Open"></div>
       </section>
     </main>
 

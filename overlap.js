@@ -1,5 +1,6 @@
 const root = document.documentElement;
-const edition = document.querySelector('#edition');
+const languageSelect = document.querySelector('#language');
+const currentLanguage = root.lang === 'zh-CN' ? 'zh' : 'en';
 const hero = document.querySelector('.hero');
 const scene = document.querySelector('.scene');
 const portrait = document.querySelector('.portrait');
@@ -18,6 +19,7 @@ const nativeScrollMotion = CSS.supports('animation-timeline: scroll(root block)'
 const tabs = Array.from(document.querySelectorAll('#work [role=tab]'));
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 const share = document.querySelector('#share');
+const copyProjectLinkLabel = share.textContent.trim();
 const shareStatus = document.querySelector('#share-status');
 const shareFallback = document.querySelector('#share-fallback');
 const shareInput = shareFallback.querySelector('input');
@@ -41,7 +43,7 @@ function syncMotion() {
   const enabled = motionEnabled();
   root.dataset.motion = enabled ? 'on' : 'off';
   motion.setAttribute('aria-pressed', String(enabled));
-  motionState.textContent = enabled ? 'on' : 'off';
+  motionState.textContent = enabled ? motionState.dataset.on : motionState.dataset.off;
   if (!enabled) {
     finishIntro();
     resetPortraitLean();
@@ -96,7 +98,7 @@ document.addEventListener('keydown', event => {
 function syncLocation() {
   const url = new URL(location.href);
   const project = url.searchParams.get('project');
-  edition.value = 'boska';
+  languageSelect.value = currentLanguage;
   openProject(Math.max(0, panels.findIndex(panel => panel.id === `project-${project}`)));
   scheduleScroll();
 }
@@ -110,7 +112,7 @@ function openProject(index) {
     panels[tabIndex].hidden = !active;
   });
   shareFallback.hidden = true;
-  share.textContent = 'Copy project link';
+  share.textContent = copyProjectLinkLabel;
   shareStatus.textContent = '';
   clearTimeout(shareTimer);
 }
@@ -122,11 +124,12 @@ function selectProject(index) {
   history.replaceState(null, '', url);
 }
 
-edition.addEventListener('change', () => {
-  if (edition.value !== 'editorial') return;
-  const url = new URL('studies/', location.href);
-  url.searchParams.set('design', 'editorial');
-  if (motionMode !== 'auto') url.searchParams.set('motion', motionMode);
+languageSelect.addEventListener('change', () => {
+  const nextLanguage = languageSelect.value;
+  if (nextLanguage === currentLanguage) return;
+  const url = new URL(nextLanguage === 'zh' ? 'zh/' : '../', location.href);
+  url.search = location.search;
+  url.hash = location.hash;
   location.assign(url.href);
 });
 window.addEventListener('popstate', syncLocation);
@@ -180,16 +183,16 @@ share.addEventListener('click', async () => {
   url.hash = 'work';
   try {
     await navigator.clipboard.writeText(url.href);
-    share.textContent = 'Link copied';
-    shareStatus.textContent = 'Project link copied.';
+    share.textContent = share.dataset.copied;
+    shareStatus.textContent = share.dataset.copiedStatus;
     clearTimeout(shareTimer);
-    shareTimer = setTimeout(() => { share.textContent = 'Copy project link'; }, 2200);
+    shareTimer = setTimeout(() => { share.textContent = copyProjectLinkLabel; }, 2200);
   } catch {
     shareInput.value = url.href;
     shareFallback.hidden = false;
     shareInput.focus();
     shareInput.select();
-    shareStatus.textContent = 'The project link is ready to copy.';
+    shareStatus.textContent = share.dataset.readyStatus;
   }
 });
 

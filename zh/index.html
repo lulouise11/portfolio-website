@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="boska" data-intro="playing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruyi 的国际传播作品集。">
+  <meta name="theme-color" content="#25130f">
+  <title>Ruyi — International Communication Portfolio</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="icon" href="../assets/ruyi-mark.svg">
+  <script>
+    // Choose the motion mode before the first paint, so the intro never flashes in late.
+    (() => {
+      const root = document.documentElement;
+      const settings = new URLSearchParams(location.search);
+      let mode = 'auto';
+      try {
+        const savedMode = localStorage.getItem('ruyi-motion');
+        if (savedMode === 'on' || savedMode === 'off') mode = savedMode;
+      } catch {
+        // Motion still works in browsers that block storage.
+      }
+      const requestedMode = settings.get('motion');
+      if (requestedMode === 'on' || requestedMode === 'off') mode = requestedMode;
+      const enabled = mode === 'on' || (mode === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+      root.dataset.motionMode = mode;
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (!enabled) delete root.dataset.intro;
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="../overlap.css?v=6">
+  <script defer src="../overlap.js?v=6"></script>
+  <link rel="stylesheet" href="../portfolio-sections.css?v=8">
+  <script src="../portfolio-sections.js?v=6" defer></script>
+</head>
+<body>
+  <svg class="signature-source" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="signature-lead" pathLength="1" d="M13 89 C28 89 49 79 62 64 C74 50 82 35 96 23 C107 13 124 9 136 17 C149 26 139 44 123 51 C110 58 99 60 86 59 C104 61 105 76 118 84 C129 91 141 82 151 71"/>
+      <path id="signature-stem" pathLength="1" d="M100 21 C85 41 77 64 64 88 C57 101 48 110 39 113"/>
+      <path id="signature-name" pathLength="1" d="M151 71 C156 65 159 60 161 56 C154 70 146 83 152 87 C159 91 171 78 179 65 C174 75 171 83 176 83 C183 83 193 72 200 60 C195 69 189 81 196 83 C203 85 215 72 222 58 C213 82 201 111 180 126 C163 138 151 134 159 124 C169 110 191 101 216 88 C230 80 240 68 245 58 C238 70 234 81 241 82 C248 83 256 75 265 70 C269 67 275 65 280 65"/>
+      <path id="signature-dot" pathLength="1" d="M250 45 Q253 44 256 44"/>
+      <path id="signature-line" pathLength="1" d="M184 115 C225 100 270 96 305 97 C324 98 337 101 350 95"/>
+    </defs>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <div class="scene-image"><img src="../assets/copper-glass.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>
+    <div class="scene-light"></div>
+    <svg class="scene-form" viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="shape-glass" x1=".08" y1="0" x2=".83" y2="1">
+          <stop offset="0" stop-color="#fff1d5" stop-opacity=".5"/>
+          <stop offset=".32" stop-color="#e8a36f" stop-opacity=".11"/>
+          <stop offset=".62" stop-color="#ffc48f" stop-opacity=".06"/>
+          <stop offset="1" stop-color="#ffbf89" stop-opacity=".26"/>
+        </linearGradient>
+        <linearGradient id="shape-rim" x1=".08" y1="0" x2=".78" y2="1">
+          <stop offset="0" stop-color="#ffe8c4" stop-opacity=".84"/>
+          <stop offset=".48" stop-color="#f7ac79" stop-opacity=".36"/>
+          <stop offset="1" stop-color="#ffd5a7" stop-opacity=".7"/>
+        </linearGradient>
+        <path id="shape-rounded" d="M95.42 74.58 L113.14 31.64 Q120.00 15.00 126.86 31.64 L144.58 74.58 Q147.63 81.98 155.60 82.59 L201.91 86.17 Q219.86 87.55 206.16 99.22 L170.79 129.34 Q164.70 134.52 166.58 142.30 L177.49 187.45 Q181.72 204.95 166.38 195.52 L126.81 171.19 Q120.00 167.00 113.19 171.19 L73.62 195.52 Q58.28 204.95 62.51 187.45 L73.42 142.30 Q75.30 134.52 69.21 129.34 L33.84 99.22 Q20.14 87.55 38.09 86.17 L84.40 82.59 Q92.37 81.98 95.42 74.58 Z"/>
+      </defs>
+      <g class="form-rounded">
+        <use class="form-glass" href="#shape-rounded"/>
+        <use class="form-bevel" href="#shape-rounded"/>
+      </g>
+    </svg>
+    <div class="scene-shade"></div>
+  </div>
+  <div class="pointer-light" aria-hidden="true"></div>
+
+  <div class="intro" role="region" aria-label="签名开场动画">
+    <svg class="signature signature-draw" viewBox="0 0 364 147" aria-hidden="true">
+      <use class="stroke-lead" href="#signature-lead"/>
+      <use class="stroke-stem" href="#signature-stem"/>
+      <use class="stroke-name" href="#signature-name"/>
+      <use class="stroke-dot" href="#signature-dot"/>
+      <use class="stroke-line" href="#signature-line"/>
+    </svg>
+    <button class="glass-button intro-skip" type="button">跳过开场动画</button>
+  </div>
+
+  <div id="page">
+    <a class="skip" href="#main">跳转到正文</a>
+    <header class="header enter enter-header">
+      <a class="wordmark" href="#top" aria-label="Ruyi，首页">
+        <svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg>
+      </a>
+      <nav class="glass" aria-label="主导航">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <div class="page-progress" aria-hidden="true"></div>
+      </nav>
+      <label class="edition glass">
+        <span class="visually-hidden">语言</span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-CN" selected>中文</option>
+        </select>
+      </label>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="welcome">
+        <div class="hero-inner content-width">
+          <div class="hero-copy">
+            <h1 id="welcome"><span class="enter enter-title">Welcome to</span> <em class="enter enter-story">Ruyi's story</em></h1>
+            <p class="enter enter-role">国际传播管理专业学生</p>
+            <div class="hero-actions enter enter-actions">
+              <a class="cta glass-button" href="#work">查看我的项目</a>
+              <button class="glass-button motion-toggle" id="motion" type="button" aria-label="动效" aria-pressed="true">
+                动效 <span id="motion-state" aria-hidden="true" data-on="开启" data-off="关闭">开启</span>
+              </button>
+            </div>
+          </div>
+          <figure class="portrait-depth enter enter-portrait">
+            <div class="portrait">
+              <div class="photo"><img src="../assets/ruyi-editorial.webp" alt="Ruyi 身穿白色上衣，身后是深红色的摄影棚背景。" width="900" height="1125" fetchpriority="high"></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="work content-width" id="work" aria-labelledby="work-title">
+        <div class="section-top">
+          <h2 id="work-title">Projects</h2>
+          <button class="glass-button" id="share" type="button" data-copied="链接已复制" data-copied-status="已复制项目链接。" data-ready-status="项目链接已就绪，可以复制。">复制项目链接</button>
+        </div>
+        <div class="workspace">
+          <div class="tabs glass" role="tablist" aria-label="项目" aria-orientation="vertical">
+            <button id="tab-uninovis" type="button" role="tab" aria-selected="true" aria-controls="project-uninovis">UNINOVIS</button>
+            <button id="tab-cid" type="button" role="tab" aria-selected="false" aria-controls="project-cid" tabindex="-1">The Hague CID</button>
+            <button id="tab-fear-of-the-unknown" type="button" role="tab" aria-selected="false" aria-controls="project-fear-of-the-unknown" tabindex="-1">Fear of the Unknown</button>
+            <button id="tab-biu-tea" type="button" role="tab" aria-selected="false" aria-controls="project-biu-tea" tabindex="-1">Biu! Tea</button>
+          </div>
+          <article class="project glass portfolio-project" id="project-uninovis" role="tabpanel" aria-labelledby="tab-uninovis" tabindex="0">
+            <p class="project-meta">2026 年 9 月至 2027 年 1 月 <span aria-hidden="true">·</span> 项目成员</p>
+            <h3>UNINOVIS Communication Research and Consulting</h3>
+            <p class="project-summary">UNINOVIS 是一个由八个国家的高校组成的联盟。我们的团队研究学生及其他相关方如何在联盟内部沟通，以及联盟如何更一致地传达自身宗旨。</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>我参与问卷设计、学生访谈以及定性和定量研究结果的分析。我们运用 KAB 模型和使用与满足理论，研究受众的认知、信息需求和媒介偏好。</p></div>
+              <div><h4>Recommendations</h4><p>我和来自不同文化背景的队友一起，根据研究结果提出传播建议，并为这些建议设定可衡量的目标。</p></div>
+            </div>
+            <div class="project-media">
+              <div class="project-photos">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大 UNINOVIS Excellence Hubs 全体会议照片">
+                    <img src="../assets/projects/uninovis-plenary.webp" alt="2026 年 10 月 15 日 UNINOVIS Excellence Hubs 全体会议合影。" width="1600" height="1200" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>UNINOVIS Excellence Hubs 全体会议</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-cid" role="tabpanel" aria-labelledby="tab-cid" tabindex="0" hidden>
+            <p class="project-meta">2026 年 2 月至 6 月 <span aria-hidden="true">·</span> 项目成员</p>
+            <h3>The Hague Central Innovation District</h3>
+            <p class="project-summary">我们的团队探索如何更清晰地介绍 The Hague Central Innovation District（CID）的定位，并与潜在合作伙伴建立联系。</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>我与 HSD Campus、The Hague Tech 和 The Hague Humanity Hub 的代表交流，了解他们各自关注的议题。我通过定性研究和受众分析梳理潜在合作伙伴的信息需求，并协助明确传播重点和触达方式。</p></div>
+              <div><h4>Recognition</h4><p>我获得了海牙市政府颁发的项目完成证书。</p></div>
+            </div>
+            <div class="project-media">
+              <div class="project-downloads">
+                <a href="../assets/projects/cid-certificate-image.webp" target="_blank" rel="noopener">查看证书图片</a>
+                <a href="../assets/projects/cid-leaflet.pdf" target="_blank" rel="noopener">查看 CID 宣传册样稿（PDF）</a>
+              </div>
+              <div class="project-photos">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大项目完成证书">
+                    <img src="../assets/projects/cid-certificate-image.webp" alt="海牙市政府颁发给 Ruyi Fang 的项目完成证书。" width="1888" height="1335" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>项目完成证书</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大 CID 宣传册样稿">
+                    <img src="../assets/projects/cid-leaflet.webp" alt="CID 宣传册《The City in Sync》样稿的首页。" width="1800" height="1273" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>CID 宣传册样稿</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大 CID 项目展台照片">
+                    <img src="../assets/projects/cid-9611.webp" alt="CID 项目展台陈列着印刷宣传册、海报和数字原型。" width="1275" height="1700" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>CID 项目展台</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大 Ruyi 在 CID 展览现场的照片">
+                    <img src="../assets/projects/cid-9634.webp" alt="Ruyi 站在 Central Innovation District 的项目展台旁。" width="1275" height="1700" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Ruyi 在 CID 展览现场</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-fear-of-the-unknown" role="tabpanel" aria-labelledby="tab-fear-of-the-unknown" tabindex="0" hidden>
+            <p class="project-meta">2025 年 9 月至 2026 年 1 月 <span aria-hidden="true">·</span> 项目成员</p>
+            <h3>Fear of the Unknown</h3>
+            <p class="project-summary">我们的团队在互动数字艺术课程中创作了这件互动装置，并在数字艺术展上展出。</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>我研究了欧洲艺术史，为装置的概念设计提供参考。我也参与了装置的策划、设计和制作，过程中运用了建模技术，并在 Processing 中使用 Java 编程。</p></div>
+            </div>
+            <div class="project-media">
+              <figure class="project-figure project-video-figure">
+                <a class="project-video" href="https://youtube.com/shorts/WZyQ6lyH07c?feature=share" data-youtube-id="WZyQ6lyH07c" aria-label="播放 Fear of the Unknown 装置视频" aria-haspopup="dialog">
+                  <img src="https://i.ytimg.com/vi/WZyQ6lyH07c/maxres2.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                  <span class="play-icon" aria-hidden="true"></span>
+                  <span class="video-tile-title" aria-hidden="true">Fear of the Unknown</span>
+                </a>
+                <figcaption>Fear of the Unknown 装置视频</figcaption>
+              </figure>
+              <div class="project-photos project-process">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大装置概念图">
+                    <img src="../assets/projects/fear-installation-concept.webp" alt="装置概念效果图，展示路灯在昏暗展览空间中投下的光斑。" width="1500" height="844" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>装置概念图</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大 Blender 三灯模型">
+                    <img src="../assets/projects/fear-three-lamp-model.webp" alt="Blender 中摆放在同一平面上的三盏路灯。" width="1400" height="890" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Blender 三灯模型</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大 Blender 单灯模型">
+                    <img src="../assets/projects/fear-single-lamp-model.webp" alt="Blender 中的单个路灯模型及其照射光锥。" width="258" height="154" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Blender 单灯模型</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大纸板样机">
+                    <img src="../assets/projects/fear-cardboard-mockup.webp" alt="纸板样机内部的微缩路灯。" width="166" height="137" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>纸板样机</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-biu-tea" role="tabpanel" aria-labelledby="tab-biu-tea" tabindex="0" hidden>
+            <p class="project-meta">2025 年 2 月至 6 月 <span aria-hidden="true">·</span> 项目成员</p>
+            <h3>Biu! Tea Brand Repositioning</h3>
+            <p class="project-summary">我们的团队探索如何帮助 Biu! Tea 明确品牌定位，与目标消费者建立联系。</p>
+            <div class="project-details">
+              <div><h4>My contribution</h4><p>我调研了市场和消费者对品牌的看法，并用设计思维分析品牌与受众的关系，协助团队重新思考品牌原型。</p></div>
+              <div><h4>Creative direction</h4><p>我协助将调研发现转化为创意方案和媒介建议，探索如何用叙事、视觉和内容来表达新的品牌定位。</p></div>
+            </div>
+            <div class="project-media">
+              <iframe class="project-embed" src="https://view.genially.com/6830528281f96214ffe721a9" title="Biu! Tea 最终作品：互动桌面体验" width="1200" height="675" loading="lazy" allowfullscreen></iframe>
+              <div class="project-downloads">
+                <a href="https://view.genially.com/6830528281f96214ffe721a9" target="_blank" rel="noopener">在 Genially 查看最终作品</a>
+              </div>
+              <div class="project-photos">
+                <figure class="project-figure project-figure-wide">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大桌面装置概念草图">
+                    <img src="../assets/projects/biu-tea-sketch.webp" alt="手绘桌面装置概念草图，包含地图、妈祖插画和菜单。" width="487" height="228" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>桌面装置概念草图</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大桌面投影参考图">
+                    <img src="../assets/projects/biu-tea-table.webp" alt="投影照亮了摆放茶杯和餐盘的圆桌。" width="195" height="266" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>桌面投影参考图</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大课堂展示照片">
+                    <img src="../assets/projects/biu-tea-classroom.webp" alt="两张课堂展示照片，其中一张记录了折纸演示。" width="142" height="164" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>课堂展示</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="visually-hidden" id="share-status" role="status"></p>
+        <label id="share-fallback" hidden>项目链接 <input type="url" readonly></label>
+      </section>
+
+      <section class="experience content-width" id="experience" aria-labelledby="experience-title" data-experience>
+        <h2 id="experience-title">Work Experience</h2>
+        <div class="experience-layout">
+          <div class="experience-tabs" role="tablist" aria-label="工作经历列表" aria-orientation="vertical">
+            <button id="experience-tab-budbear" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-budbear">BudBear</button>
+            <button id="experience-tab-xiamenair" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-xiamenair" tabindex="-1">XiamenAir</button>
+            <button id="experience-tab-jiangxi" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-jiangxi" tabindex="-1">Jiangxi TV</button>
+            <button id="experience-tab-cinemasia" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-cinemasia" tabindex="-1">CinemAsia</button>
+          </div>
+          <article class="experience-panel" id="experience-panel-budbear" role="tabpanel" aria-labelledby="experience-tab-budbear" tabindex="0">
+            <p class="experience-note">BudBear Culture Media Co., Ltd.</p>
+            <h3>IP 策划实习生</h3>
+            <p class="experience-meta">2026 年 8 月至 9 月</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>我参与 AI 生成短剧 Bailong 的 IP 开发和创意策划，也协助构思剧情和编辑内容。</dd></div>
+              <div><dt>Highlight</dt><dd>我以白龙马的原有设计为参考，构思 Bailong 的角色概念并设计其视觉形象。该剧在 Hongguo 的热度值约为 1147 万。</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-xiamenair" role="tabpanel" aria-labelledby="experience-tab-xiamenair" tabindex="0" hidden>
+            <p class="experience-note">XiamenAir 市场营销委员会</p>
+            <h3>市场营销管理实习生</h3>
+            <p class="experience-meta">2026 年 6 月至 8 月</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>我研究了竞争对手的航线和社交媒体策略，也调研了旅客的兴趣与出行需求。</dd></div>
+              <div><dt>Highlight</dt><dd>我协助策划厦门至伦敦希思罗航线的开通推广，围绕直飞航线的优势构思内容、设计海报，并协助制作和发布小红书推广帖。</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-jiangxi" role="tabpanel" aria-labelledby="experience-tab-jiangxi" tabindex="0" hidden>
+            <p class="experience-note">江西广播电视台</p>
+            <h3>媒体实习生</h3>
+            <p class="experience-meta">2025 年 6 月至 8 月</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>在网络视听中心，我跟踪台内节目在境内外平台上的未经授权使用情况，并协助下架侵权内容。</dd></div>
+              <div><dt>Highlight</dt><dd>我协助剪辑 Jin Video 的《Blood Hero Formation Plan》献血主题节目和非物质文化遗产技艺短片，也参与了建军节朗读节目的拍摄。</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-cinemasia" role="tabpanel" aria-labelledby="experience-tab-cinemasia" tabindex="0" hidden>
+            <p class="experience-note">The 20th CinemAsia Film Festival</p>
+            <h3>现场接待志愿者</h3>
+            <p class="experience-meta">2024 年 3 月</p>
+            <dl class="experience-details">
+              <div><dt>Responsibilities</dt><dd>我负责接待和引导观众、核验门票、分发选票，并解答活动安排相关问题。</dd></div>
+              <div><dt>Highlight</dt><dd>我整理并统计了 500 多份观众投票，用于确定获奖者。</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="about content-width" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <ul class="acrostic glass">
+          <li><span class="visually-hidden">好奇是我的起点</span><span class="line" aria-hidden="true"><strong>R</strong> 好奇是我的起点</span></li>
+          <li><span class="visually-hidden">不受地域所限</span><span class="line" aria-hidden="true"><strong>U</strong> 不受地域所限</span></li>
+          <li><span class="visually-hidden">渴望创造</span><span class="line" aria-hidden="true"><strong>Y</strong> 渴望创造</span></li>
+          <li><span class="visually-hidden">从联结中获得灵感</span><span class="line" aria-hidden="true"><strong>I</strong> 从联结中获得灵感</span></li>
+        </ul>
+        <div class="photo-gallery" aria-label="项目图片集" role="group" data-photo-gallery data-open-label="查看"></div>
+      </section>
+    </main>
+
+    <footer class="footer content-width glass">
+      <a class="wordmark" href="#top" aria-label="Ruyi，首页">
+        <svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg>
+      </a>
+      <div class="footer-controls">
+        <button class="glass-button" id="replay" type="button">重播开场动画</button>
+      </div>
+      <a class="back-to-top" href="#top">返回顶部</a>
+      <p class="design-credit">设计灵感来自 Apple 的 Liquid Glass。</p>
+    </footer>
+  </div>
+  <dialog class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-caption">
+    <button class="photo-close" type="button" autofocus>关闭</button>
+    <figure>
+      <img class="photo-large" alt="" hidden>
+      <div class="video-player" hidden></div>
+      <figcaption>
+        <h3 id="photo-title"></h3>
+        <p id="photo-caption"></p>
+        <a class="photo-video-link" target="_blank" rel="noopener" hidden>在 YouTube 观看</a>
+      </figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>

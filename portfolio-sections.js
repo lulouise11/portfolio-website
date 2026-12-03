@@ -90,7 +90,7 @@
     const tile = document.createElement('button');
     tile.className = 'gallery-tile';
     tile.type = 'button';
-    tile.setAttribute('aria-label', `Open ${title}`);
+    tile.setAttribute('aria-label', `${gallery.dataset.openLabel} ${title}`);
     tile.setAttribute('aria-haspopup', 'dialog');
     if (src) {
       const photo = document.createElement('img');
