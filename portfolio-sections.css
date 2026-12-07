@@ -123,6 +123,7 @@
 }
 
 .project-figure { margin: 0; min-width: 0; }
+.project-certificate { width: min(100%, 30rem); }
 .project-figure-wide, .project-figure:only-child { grid-column: 1 / -1; }
 
 .project-photo {
