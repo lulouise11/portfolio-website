@@ -23,8 +23,7 @@
       title: trigger.closest('figure').querySelector('figcaption').textContent.trim(),
       caption: trigger.closest('.budbear-case')?.querySelector('h4')?.textContent.trim() ??
         trigger.closest('article').querySelector('h3').textContent.trim(),
-      subtitle: trigger.dataset.previewSubtitle,
-      showInGallery: !trigger.closest('[data-experience]')
+      subtitle: trigger.dataset.previewSubtitle
     };
     if (trigger.matches('.project-video')) {
       if (!/^[\w-]{11}$/.test(youtubeId ?? '')) return null;
@@ -90,7 +89,7 @@
   });
   window.addEventListener('blur', hidePointer);
 
-  const tiles = projectMedia.filter(media => media.showInGallery && !media.video).map(media => {
+  const tiles = projectMedia.filter(media => !media.video).map(media => {
     const { src, title } = media;
     const tile = document.createElement('button');
     tile.className = 'gallery-tile';
