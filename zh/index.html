@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="stylesheet" href="../overlap.css?v=7">
   <script defer src="../overlap.js?v=7"></script>
-  <link rel="stylesheet" href="../portfolio-sections.css?v=9">
+  <link rel="stylesheet" href="../portfolio-sections.css?v=10">
   <script src="../portfolio-sections.js?v=7" defer></script>
 </head>
 <body>
@@ -106,7 +106,7 @@
         <span class="visually-hidden">语言</span>
         <select id="language">
           <option value="en" lang="en">English</option>
-          <option value="zh" lang="zh-CN" selected>中文</option>
+          <option value="zh" lang="en" selected>Chinese</option>
           <option value="nl" lang="nl">Nederlands</option>
         </select>
       </label>
@@ -309,15 +309,57 @@
             <section class="budbear-case" aria-labelledby="budbear-case-title">
               <h4 id="budbear-case-title">《白龙》角色开发</h4>
               <p>我为小马角色尝试了不同的姿态、表情和花纹，并为男主角拟定了初步视觉方案。</p>
-              <figure class="project-figure budbear-poster">
-                <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大《白龙》短剧正式海报" data-preview-subtitle="Bailong">
-                  <span class="poster-art">
-                    <img src="../assets/projects/budbear-bailong-poster.webp" alt="《白龙》正式海报，中文片名旁是男主角的特写和 Q 版角色。" width="1050" height="1500" loading="lazy" decoding="async">
-                    <span class="poster-subtitle" lang="en" aria-hidden="true">Bailong</span>
-                  </span>
-                </button>
-                <figcaption>短剧正式海报</figcaption>
-              </figure>
+              <div class="budbear-artwork">
+                <div>
+                  <h5>人工智能辅助设计原型</h5>
+                  <div class="project-photos budbear-prototypes">
+                    <figure class="project-figure">
+                      <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大查看 小马 IP 的不同形态">
+                        <img src="../assets/projects/budbear-pony-poses.webp" alt="白色小马的六种形态，包括站立、运动和休息。" width="1536" height="1024" loading="lazy" decoding="async">
+                      </button>
+                      <figcaption>小马 IP 的不同形态</figcaption>
+                    </figure>
+                    <figure class="project-figure">
+                      <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大查看 小马 IP 的神态与表情">
+                        <img src="../assets/projects/budbear-pony-expressions.webp" alt="白色小马的九种神态和表情。" width="1254" height="1254" loading="lazy" decoding="async">
+                      </button>
+                      <figcaption>小马 IP 的神态与表情</figcaption>
+                    </figure>
+                    <figure class="project-figure">
+                      <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大查看 男主角形象的初步原型">
+                        <img src="../assets/projects/budbear-lead-prototype.webp" alt="站在月夜庭院中的银发男主角初步形象。" width="1673" height="940" loading="lazy" decoding="async">
+                      </button>
+                      <figcaption>男主角形象的初步原型</figcaption>
+                    </figure>
+                    <figure class="project-figure">
+                      <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大查看 小马 IP 的花纹与细节">
+                        <img src="../assets/projects/budbear-pony-markings.webp" alt="小马的正面、侧面和背面，以及花纹、鳞片和配饰特写。" width="1672" height="941" loading="lazy" decoding="async">
+                      </button>
+                      <figcaption>小马 IP 的花纹与细节</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div>
+                  <h5>短剧成片素材</h5>
+                  <div class="project-photos budbear-release">
+                    <figure class="project-figure">
+                      <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大查看 成片的 Q 版形象">
+                        <img src="../assets/projects/budbear-released-chibi.webp" alt="《白龙》成片中的 Q 版角色从破裂的蛋壳中探出。" width="1627" height="1330" loading="lazy" decoding="async">
+                      </button>
+                      <figcaption>成片的 Q 版形象</figcaption>
+                    </figure>
+                    <figure class="project-figure budbear-poster">
+                      <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="放大《白龙》短剧正式海报" data-preview-subtitle="Bailong">
+                        <span class="poster-art">
+                          <img src="../assets/projects/budbear-bailong-poster.webp" alt="《白龙》正式海报，中文片名旁是男主角的特写和 Q 版角色。" width="1050" height="1500" loading="lazy" decoding="async">
+                          <span class="poster-subtitle" lang="en" aria-hidden="true">Bailong</span>
+                        </span>
+                      </button>
+                      <figcaption>短剧正式海报</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
             </section>
           </article>
           <article class="experience-panel" id="experience-panel-xiamenair" role="tabpanel" aria-labelledby="experience-tab-xiamenair" tabindex="0" hidden>

@@ -300,9 +300,25 @@
 
 .budbear-case p { max-width: 62ch; color: var(--section-quiet); }
 
+.budbear-artwork {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.15rem;
+}
+
+.budbear-artwork h5 {
+  margin: 0 0 .65rem;
+  font-size: 1.13rem;
+  font-weight: 700;
+}
+
+.budbear-prototypes img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
 .budbear-poster {
   width: min(100%, 16rem);
-  margin-top: 1.15rem;
 }
 
 .poster-art,
