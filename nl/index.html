@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="nl" data-edition="boska" data-intro="playing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio internationale communicatie van Ruyi.">
+  <meta name="theme-color" content="#25130f">
+  <title>Ruyi – Portfolio internationale communicatie</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/">
+  <link rel="icon" href="../assets/ruyi-mark.svg">
+  <script>
+    // Choose the motion mode before the first paint, so the intro never flashes in late.
+    (() => {
+      const root = document.documentElement;
+      const settings = new URLSearchParams(location.search);
+      let mode = 'auto';
+      try {
+        const savedMode = localStorage.getItem('ruyi-motion');
+        if (savedMode === 'on' || savedMode === 'off') mode = savedMode;
+      } catch {
+        // Motion still works in browsers that block storage.
+      }
+      const requestedMode = settings.get('motion');
+      if (requestedMode === 'on' || requestedMode === 'off') mode = requestedMode;
+      const enabled = mode === 'on' || (mode === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+      root.dataset.motionMode = mode;
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (!enabled) delete root.dataset.intro;
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="../overlap.css?v=7">
+  <script defer src="../overlap.js?v=7"></script>
+  <link rel="stylesheet" href="../portfolio-sections.css?v=9">
+  <script src="../portfolio-sections.js?v=7" defer></script>
+</head>
+<body>
+  <svg class="signature-source" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="signature-lead" pathLength="1" d="M13 89 C28 89 49 79 62 64 C74 50 82 35 96 23 C107 13 124 9 136 17 C149 26 139 44 123 51 C110 58 99 60 86 59 C104 61 105 76 118 84 C129 91 141 82 151 71"/>
+      <path id="signature-stem" pathLength="1" d="M100 21 C85 41 77 64 64 88 C57 101 48 110 39 113"/>
+      <path id="signature-name" pathLength="1" d="M151 71 C156 65 159 60 161 56 C154 70 146 83 152 87 C159 91 171 78 179 65 C174 75 171 83 176 83 C183 83 193 72 200 60 C195 69 189 81 196 83 C203 85 215 72 222 58 C213 82 201 111 180 126 C163 138 151 134 159 124 C169 110 191 101 216 88 C230 80 240 68 245 58 C238 70 234 81 241 82 C248 83 256 75 265 70 C269 67 275 65 280 65"/>
+      <path id="signature-dot" pathLength="1" d="M250 45 Q253 44 256 44"/>
+      <path id="signature-line" pathLength="1" d="M184 115 C225 100 270 96 305 97 C324 98 337 101 350 95"/>
+    </defs>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <div class="scene-image"><img src="../assets/copper-glass.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>
+    <div class="scene-light"></div>
+    <svg class="scene-form" viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="shape-glass" x1=".08" y1="0" x2=".83" y2="1">
+          <stop offset="0" stop-color="#fff1d5" stop-opacity=".5"/>
+          <stop offset=".32" stop-color="#e8a36f" stop-opacity=".11"/>
+          <stop offset=".62" stop-color="#ffc48f" stop-opacity=".06"/>
+          <stop offset="1" stop-color="#ffbf89" stop-opacity=".26"/>
+        </linearGradient>
+        <linearGradient id="shape-rim" x1=".08" y1="0" x2=".78" y2="1">
+          <stop offset="0" stop-color="#ffe8c4" stop-opacity=".84"/>
+          <stop offset=".48" stop-color="#f7ac79" stop-opacity=".36"/>
+          <stop offset="1" stop-color="#ffd5a7" stop-opacity=".7"/>
+        </linearGradient>
+        <path id="shape-rounded" d="M95.42 74.58 L113.14 31.64 Q120.00 15.00 126.86 31.64 L144.58 74.58 Q147.63 81.98 155.60 82.59 L201.91 86.17 Q219.86 87.55 206.16 99.22 L170.79 129.34 Q164.70 134.52 166.58 142.30 L177.49 187.45 Q181.72 204.95 166.38 195.52 L126.81 171.19 Q120.00 167.00 113.19 171.19 L73.62 195.52 Q58.28 204.95 62.51 187.45 L73.42 142.30 Q75.30 134.52 69.21 129.34 L33.84 99.22 Q20.14 87.55 38.09 86.17 L84.40 82.59 Q92.37 81.98 95.42 74.58 Z"/>
+      </defs>
+      <g class="form-rounded">
+        <use class="form-glass" href="#shape-rounded"/>
+        <use class="form-bevel" href="#shape-rounded"/>
+      </g>
+    </svg>
+    <div class="scene-shade"></div>
+  </div>
+  <div class="pointer-light" aria-hidden="true"></div>
+
+  <div class="intro" role="region" aria-label="Intro met handtekening">
+    <svg class="signature signature-draw" viewBox="0 0 364 147" aria-hidden="true">
+      <use class="stroke-lead" href="#signature-lead"/>
+      <use class="stroke-stem" href="#signature-stem"/>
+      <use class="stroke-name" href="#signature-name"/>
+      <use class="stroke-dot" href="#signature-dot"/>
+      <use class="stroke-line" href="#signature-line"/>
+    </svg>
+    <button class="glass-button intro-skip" type="button">Intro overslaan</button>
+  </div>
+
+  <div id="page">
+    <a class="skip" href="#main">Naar de inhoud</a>
+    <header class="header enter enter-header">
+      <a class="wordmark" href="#top" aria-label="Ruyi, startpagina">
+        <svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg>
+      </a>
+      <nav class="glass" aria-label="Hoofdnavigatie">
+        <a href="#work">Projecten</a>
+        <a href="#experience">Ervaring</a>
+        <a href="#about">Over mij</a>
+        <div class="page-progress" aria-hidden="true"></div>
+      </nav>
+      <label class="edition glass">
+        <span class="visually-hidden">Taal</span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-CN">中文</option>
+          <option value="nl" lang="nl" selected>Nederlands</option>
+        </select>
+      </label>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="welcome">
+        <div class="hero-inner content-width">
+          <div class="hero-copy">
+            <h1 id="welcome"><span class="enter enter-title">Welkom bij</span> <em class="enter enter-story">Ruyi’s verhaal</em></h1>
+            <p class="enter enter-role">Student internationaal communicatiemanagement</p>
+            <div class="hero-actions enter enter-actions">
+              <a class="cta glass-button" href="#work">Bekijk mijn projecten</a>
+              <button class="glass-button motion-toggle" id="motion" type="button" aria-label="Animaties" aria-pressed="true">
+                Animaties <span id="motion-state" aria-hidden="true" data-on="aan" data-off="uit">aan</span>
+              </button>
+            </div>
+          </div>
+          <figure class="portrait-depth enter enter-portrait">
+            <div class="portrait">
+              <div class="photo"><img src="../assets/ruyi-editorial.webp" alt="Ruyi in een wit bovenstuk tegen een dieprode studioachtergrond" width="900" height="1125" fetchpriority="high"></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="work content-width" id="work" aria-labelledby="work-title">
+        <div class="section-top">
+          <h2 id="work-title">Projecten</h2>
+          <button class="glass-button" id="share" type="button" data-copied="Link gekopieerd" data-copied-status="De projectlink is gekopieerd." data-ready-status="De projectlink staat klaar om te kopiëren.">Kopieer projectlink</button>
+        </div>
+        <div class="workspace">
+          <div class="tabs glass" role="tablist" aria-label="Projecten" aria-orientation="vertical">
+            <button id="tab-uninovis" type="button" role="tab" aria-selected="true" aria-controls="project-uninovis">UNINOVIS</button>
+            <button id="tab-cid" type="button" role="tab" aria-selected="false" aria-controls="project-cid" tabindex="-1">CID Den Haag</button>
+            <button id="tab-fear-of-the-unknown" type="button" role="tab" aria-selected="false" aria-controls="project-fear-of-the-unknown" tabindex="-1">Angst voor het onbekende</button>
+            <button id="tab-biu-tea" type="button" role="tab" aria-selected="false" aria-controls="project-biu-tea" tabindex="-1">Biu! Tea</button>
+          </div>
+          <article class="project glass portfolio-project" id="project-uninovis" role="tabpanel" aria-labelledby="tab-uninovis" tabindex="0">
+            <p class="project-meta">september 2026 – januari 2027 <span aria-hidden="true">·</span> Projectlid</p>
+            <h3>UNINOVIS: communicatieonderzoek en -advies</h3>
+            <p class="project-summary">Ons team onderzoekt hoe studenten en andere betrokkenen communiceren binnen UNINOVIS, een samenwerkingsverband van universiteiten in acht landen. We bekijken hoe UNINOVIS zijn doel eenduidiger kan uitleggen.</p>
+            <div class="project-details">
+              <div><h4>Mijn bijdrage</h4><p>Ik help bij het opstellen van vragenlijsten, het interviewen van studenten en het analyseren van kwalitatieve en kwantitatieve onderzoeksresultaten. Met het KAB-model en de theorie over mediagebruik en behoeften onderzoeken we wat de doelgroep al weet, welke informatie ze nodig heeft en welke media ze verkiest.</p></div>
+              <div><h4>Aanbevelingen</h4><p>Samen met teamleden met uiteenlopende culturele achtergronden vertaal ik onze bevindingen naar communicatieadviezen met meetbare doelstellingen.</p></div>
+            </div>
+            <div class="project-media">
+              <div class="project-photos">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de foto van de plenaire bijeenkomst van UNINOVIS">
+                    <img src="../assets/projects/uninovis-plenary.webp" alt="Groepsfoto tijdens de plenaire bijeenkomst van de UNINOVIS-excellentiecentra op 15 oktober 2026." width="1600" height="1200" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Plenaire bijeenkomst van de UNINOVIS-excellentiecentra</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-cid" role="tabpanel" aria-labelledby="tab-cid" tabindex="0" hidden>
+            <p class="project-meta">februari – juni 2026 <span aria-hidden="true">·</span> Projectlid</p>
+            <h3>Centraal Innovatiedistrict Den Haag</h3>
+            <p class="project-summary">Ons team onderzocht hoe het Centraal Innovatiedistrict (CID) zijn rol duidelijker kon uitleggen en potentiële partners kon betrekken.</p>
+            <div class="project-details">
+              <div><h4>Mijn bijdrage</h4><p>Ik sprak met vertegenwoordigers van HSD Campus, The Hague Tech en The Hague Humanity Hub om hun prioriteiten te begrijpen. Met kwalitatief onderzoek en doelgroepanalyse bracht ik de informatiebehoeften van potentiële partners in kaart. Daarna hielp ik kernboodschappen en manieren te ontwikkelen om hen te bereiken.</p></div>
+              <div><h4>Erkenning</h4><p>Ik kreeg van de gemeente Den Haag een certificaat voor de afronding van het project.</p></div>
+            </div>
+            <div class="project-media">
+              <div class="project-downloads">
+                <a href="../assets/projects/cid-certificate-image.webp" target="_blank" rel="noopener">Bekijk het certificaat</a>
+                <a href="../assets/projects/cid-leaflet.pdf" target="_blank" rel="noopener">Bekijk het ontwerp van de CID-folder (pdf)</a>
+              </div>
+              <div class="project-photos">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot het certificaat">
+                    <img src="../assets/projects/cid-certificate-image.webp" alt="Certificaat voor de afronding van het project, uitgereikt aan Ruyi Fang door de gemeente Den Haag." width="1888" height="1335" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Afrondingscertificaat</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot het ontwerp van de CID-folder">
+                    <img src="../assets/projects/cid-leaflet.webp" alt="Voorpagina van het ontwerp van de CID-folder, De stad in harmonie." width="1800" height="1273" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Ontwerp van de CID-folder</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de foto van de CID-presentatie">
+                    <img src="../assets/projects/cid-9611.webp" alt="Gedrukte CID-folders, posters en digitale prototypes bij de presentatie." width="1275" height="1700" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Presentatie van het CID-project</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de foto van Ruyi op de CID-tentoonstelling">
+                    <img src="../assets/projects/cid-9634.webp" alt="Ruyi naast de presentatie van het Centraal Innovatiedistrict." width="1275" height="1700" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Ruyi op de CID-tentoonstelling</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-fear-of-the-unknown" role="tabpanel" aria-labelledby="tab-fear-of-the-unknown" tabindex="0" hidden>
+            <p class="project-meta">september 2025 – januari 2026 <span aria-hidden="true">·</span> Projectlid</p>
+            <h3>Angst voor het onbekende</h3>
+            <p class="project-summary">Ons team maakte deze interactieve installatie voor het vak Interactieve digitale kunst en presenteerde haar op een tentoonstelling voor digitale kunst.</p>
+            <div class="project-details">
+              <div><h4>Mijn bijdrage</h4><p>Ik onderzocht Europese kunstgeschiedenis om het concept te onderbouwen. Binnen het team hielp ik met het plannen, ontwerpen en bouwen van de installatie. Daarbij gebruikten we modelleertechnieken en programmeerden we in Java met Processing.</p></div>
+            </div>
+            <div class="project-media">
+              <figure class="project-figure project-video-figure">
+                <a class="project-video" href="https://youtube.com/shorts/WZyQ6lyH07c?feature=share" data-youtube-id="WZyQ6lyH07c" aria-label="Speel de video van de installatie Angst voor het onbekende af" aria-haspopup="dialog">
+                  <img src="https://i.ytimg.com/vi/WZyQ6lyH07c/maxres2.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                  <span class="play-icon" aria-hidden="true"></span>
+                  <span class="video-tile-title" aria-hidden="true">Angst voor het onbekende</span>
+                </a>
+                <figcaption>Video van de installatie Angst voor het onbekende</figcaption>
+              </figure>
+              <div class="project-photos project-process">
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot het installatieconcept">
+                    <img src="../assets/projects/fear-installation-concept.webp" alt="Conceptbeeld van een straatlantaarn die een lichtcirkel werpt in een donkere tentoonstellingsruimte." width="1500" height="844" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Installatieconcept</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot het Blender-model met drie lampen">
+                    <img src="../assets/projects/fear-three-lamp-model.webp" alt="Drie straatlantaarns op een vlak in Blender." width="1400" height="890" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Blender-model met drie lampen</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot het Blender-model met één lamp">
+                    <img src="../assets/projects/fear-single-lamp-model.webp" alt="Een model van één straatlantaarn met zijn lichtbundel in Blender." width="258" height="154" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Blender-model met één lamp</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de kartonnen maquette">
+                    <img src="../assets/projects/fear-cardboard-mockup.webp" alt="Een miniatuurstraatlantaarn in de kartonnen maquette." width="166" height="137" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Kartonnen maquette</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project glass portfolio-project" id="project-biu-tea" role="tabpanel" aria-labelledby="tab-biu-tea" tabindex="0" hidden>
+            <p class="project-meta">februari – juni 2025 <span aria-hidden="true">·</span> Projectlid</p>
+            <h3>Herpositionering van het merk Biu! Tea</h3>
+            <p class="project-summary">Ons team onderzocht hoe Biu! Tea zijn merk scherper kon positioneren en aansluiting kon vinden bij zijn doelgroep.</p>
+            <div class="project-details">
+              <div><h4>Mijn bijdrage</h4><p>Ik onderzocht de markt en hoe consumenten het merk zagen. Met ontwerpdenken onderzocht ik de relatie tussen het merk en zijn publiek. Ik hielp ook het archetype van het merk te heroverwegen.</p></div>
+              <div><h4>Creatieve richting</h4><p>Ik hielp deze inzichten om te zetten in creatieve concepten en media-adviezen. Ik onderzocht hoe verhalen, beeld en inhoud de nieuwe positionering zichtbaar konden maken.</p></div>
+            </div>
+            <div class="project-media">
+              <iframe class="project-embed" src="https://view.genially.com/6830528281f96214ffe721a9" title="Eindresultaat van Biu! Tea, een interactieve tafelbeleving" width="1200" height="675" loading="lazy" allowfullscreen></iframe>
+              <div class="project-downloads">
+                <a href="https://view.genially.com/6830528281f96214ffe721a9" target="_blank" rel="noopener">Bekijk het eindresultaat op Genially</a>
+              </div>
+              <div class="project-photos">
+                <figure class="project-figure project-figure-wide">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de schets van het tafelconcept">
+                    <img src="../assets/projects/biu-tea-sketch.webp" alt="Handgetekend tafelconcept met een kaart, een illustratie van Mazu en een menu." width="487" height="228" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Schets van het tafelconcept</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot het voorbeeld van de tafelprojectie">
+                    <img src="../assets/projects/biu-tea-table.webp" alt="Een projectie verlicht een ronde tafel met theekopjes en borden." width="195" height="266" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Voorbeeld van tafelprojectie</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de foto’s van de presentatie in de klas">
+                    <img src="../assets/projects/biu-tea-classroom.webp" alt="Twee foto’s van de presentatie in de klas, waaronder een demonstratie papiervouwen." width="142" height="164" loading="lazy" decoding="async">
+                  </button>
+                  <figcaption>Presentatie in de klas</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="visually-hidden" id="share-status" role="status"></p>
+        <label id="share-fallback" hidden>Projectlink <input type="url" readonly></label>
+      </section>
+
+      <section class="experience content-width" id="experience" aria-labelledby="experience-title" data-experience>
+        <h2 id="experience-title">Werkervaring</h2>
+        <div class="experience-layout">
+          <div class="experience-tabs" role="tablist" aria-label="Overzicht werkervaring" aria-orientation="vertical">
+            <button id="experience-tab-budbear" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-budbear">BudBear</button>
+            <button id="experience-tab-xiamenair" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-xiamenair" tabindex="-1">XiamenAir</button>
+            <button id="experience-tab-jiangxi" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-jiangxi" tabindex="-1">Jiangxi-tv</button>
+            <button id="experience-tab-cinemasia" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-cinemasia" tabindex="-1">CinemAsia</button>
+          </div>
+          <article class="experience-panel" id="experience-panel-budbear" role="tabpanel" aria-labelledby="experience-tab-budbear" tabindex="0">
+            <p class="experience-note">BudBear Culture Media Co., Ltd.</p>
+            <h3>Stagiair IP-ontwikkeling</h3>
+            <p class="experience-meta">augustus – september 2026</p>
+            <dl class="experience-details">
+              <div><dt>Verantwoordelijkheden</dt><dd>Ik werkte mee aan de IP-ontwikkeling en creatieve voorbereiding van Bailong, een met AI gemaakte korte dramaserie. Ik hielp ook met het uitwerken van het verhaal en het redigeren van inhoud.</dd></div>
+              <div><dt>Hoogtepunt</dt><dd>Voor Bailong ontwikkelde ik het personageconcept en de visuele identiteit, geïnspireerd op het oorspronkelijke ontwerp van Bailongma, het Witte Drakenpaard. De serie behaalde op Hongguo een populariteitsscore van ongeveer 11,47 miljoen.</dd></div>
+            </dl>
+            <section class="budbear-case" aria-labelledby="budbear-case-title">
+              <h4 id="budbear-case-title">Personageontwikkeling voor Bailong</h4>
+              <p>Voor het paardje onderzocht ik verschillende houdingen, gezichtsuitdrukkingen en patronen in de vacht. Ook maakte ik een eerste visueel ontwerp voor het mannelijke hoofdpersonage.</p>
+              <figure class="project-figure budbear-poster">
+                <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Vergroot de poster van de serie Bailong" data-preview-subtitle="Bailong">
+                  <span class="poster-art">
+                    <img src="../assets/projects/budbear-bailong-poster.webp" alt="De uitgebrachte poster van Bailong, met een close-up van het hoofdpersonage en het chibipersonage naast de Chinese titel." width="1050" height="1500" loading="lazy" decoding="async">
+                    <span class="poster-subtitle" lang="en" aria-hidden="true">Bailong</span>
+                  </span>
+                </button>
+                <figcaption>Poster van de uitgebrachte serie</figcaption>
+              </figure>
+            </section>
+          </article>
+          <article class="experience-panel" id="experience-panel-xiamenair" role="tabpanel" aria-labelledby="experience-tab-xiamenair" tabindex="0" hidden>
+            <p class="experience-note">Marketingcommissie van XiamenAir</p>
+            <h3>Stagiair marketingmanagement</h3>
+            <p class="experience-meta">juni – augustus 2026</p>
+            <dl class="experience-details">
+              <div><dt>Verantwoordelijkheden</dt><dd>Ik onderzocht de vliegroutes en socialemediastrategie van concurrenten, en bracht de interesses en reisbehoeften van passagiers in kaart.</dd></div>
+              <div><dt>Hoogtepunt</dt><dd>Ik hielp bij de voorbereiding van de promotie voor de nieuwe route tussen Xiamen en Londen Heathrow. Ik bedacht inhoud rond de voordelen van de rechtstreekse vlucht, ontwierp posters en hielp promotieberichten te maken en te publiceren op Rednote (Xiaohongshu).</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-jiangxi" role="tabpanel" aria-labelledby="experience-tab-jiangxi" tabindex="0" hidden>
+            <p class="experience-note">Radio- en televisieomroep Jiangxi</p>
+            <h3>Mediastagiair</h3>
+            <p class="experience-meta">juni – augustus 2025</p>
+            <dl class="experience-details">
+              <div><dt>Verantwoordelijkheden</dt><dd>Bij het Centrum voor audiovisuele online media spoorde ik ongeoorloofd gebruik van programma’s van de omroep op, zowel op binnenlandse als op buitenlandse platforms. Ik hielp de inbreukmakende inhoud te laten verwijderen.</dd></div>
+              <div><dt>Hoogtepunt</dt><dd>Ik hielp bij de montage van Jin Video’s programma over bloeddonatie, ‘Een plan voor bloedhelden’, en van video’s over technieken uit het immaterieel cultureel erfgoed. Ook hielp ik een voorleesprogramma te filmen voor de Dag van het Volksbevrijdingsleger.</dd></div>
+            </dl>
+          </article>
+          <article class="experience-panel" id="experience-panel-cinemasia" role="tabpanel" aria-labelledby="experience-tab-cinemasia" tabindex="0" hidden>
+            <p class="experience-note">20e editie van filmfestival CinemAsia</p>
+            <h3>Gastvrouw op vrijwillige basis</h3>
+            <p class="experience-meta">maart 2024</p>
+            <dl class="experience-details">
+              <div><dt>Verantwoordelijkheden</dt><dd>Ik verwelkomde en begeleidde bezoekers, controleerde toegangskaarten, deelde stembiljetten uit en beantwoordde praktische vragen over het festival.</dd></div>
+              <div><dt>Hoogtepunt</dt><dd>Ik verwerkte en telde meer dan 500 publieksstemmen om de prijswinnaars te bepalen.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="about content-width" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">Over mij</h2>
+        <ul class="acrostic glass">
+          <li><span class="visually-hidden">Geworteld in nieuwsgierigheid</span><span class="line" aria-hidden="true"><strong>R</strong> Geworteld in nieuwsgierigheid</span></li>
+          <li><span class="visually-hidden">Vrij van grenzen</span><span class="line" aria-hidden="true"><strong>U</strong> Vrij van grenzen</span></li>
+          <li><span class="visually-hidden">Gedreven om te creëren</span><span class="line" aria-hidden="true"><strong>Y</strong> Gedreven om te creëren</span></li>
+          <li><span class="visually-hidden">Geïnspireerd door verbinding</span><span class="line" aria-hidden="true"><strong>I</strong> Geïnspireerd door verbinding</span></li>
+        </ul>
+        <div class="photo-gallery" aria-label="Afbeeldingen bij de projecten" role="group" data-photo-gallery data-open-label="Bekijk"></div>
+      </section>
+    </main>
+
+    <footer class="footer content-width glass">
+      <a class="wordmark" href="#top" aria-label="Ruyi, startpagina">
+        <svg class="signature signature-mark" viewBox="0 0 364 147" aria-hidden="true">
+          <use class="stroke-lead" href="#signature-lead"/>
+          <use class="stroke-stem" href="#signature-stem"/>
+          <use class="stroke-name" href="#signature-name"/>
+          <use class="stroke-dot" href="#signature-dot"/>
+          <use class="stroke-line" href="#signature-line"/>
+        </svg>
+      </a>
+      <div class="footer-controls">
+        <button class="glass-button" id="replay" type="button">Intro opnieuw afspelen</button>
+      </div>
+      <a class="back-to-top" href="#top">Terug naar boven</a>
+      <p class="design-credit">Het ontwerp is geïnspireerd op Liquid Glass van Apple.</p>
+    </footer>
+  </div>
+  <dialog class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-caption">
+    <button class="photo-close" type="button" autofocus>Sluiten</button>
+    <figure>
+      <div class="photo-frame" hidden>
+        <img class="photo-large" alt="">
+        <span class="poster-subtitle" lang="en" aria-hidden="true" hidden></span>
+      </div>
+      <div class="video-player" hidden></div>
+      <figcaption>
+        <h3 id="photo-title"></h3>
+        <p id="photo-caption"></p>
+        <a class="photo-video-link" target="_blank" rel="noopener" hidden>Bekijk op YouTube</a>
+      </figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>

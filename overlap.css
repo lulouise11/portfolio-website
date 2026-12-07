@@ -470,6 +470,7 @@ h1 em {
 
 .section-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: 1rem;

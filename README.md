@@ -1,6 +1,6 @@
 # Ruyi’s portfolio
 
-The language menu switches between English at the site root and Simplified Chinese at `zh/`. Both pages use the same Boska styles, scripts, media, and section IDs. The former `studies/` route opens the Chinese edition and preserves project deep links.
+The language menu lists English at the site root, Simplified Chinese at `zh/`, and Dutch at `nl/`. The three pages use the same Boska styles, scripts, media, and section IDs. The former `studies/` route opens the Chinese edition and preserves project deep links.
 
 One continuous backdrop runs behind the page. The photograph, light, glass shape, and portrait move at separate speeds. Browsers with native scroll-linked animation use it for the background, and the site supplies a JavaScript fallback.
 

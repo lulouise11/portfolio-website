@@ -286,6 +286,46 @@
 .experience-details dt { font-weight: 700; }
 .experience-details dd { margin: .24rem 0 0; color: var(--section-quiet); }
 
+.budbear-case {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--section-rim);
+}
+
+.budbear-case h4 {
+  margin: 0 0 .4rem;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-weight: 700;
+}
+
+.budbear-case p { max-width: 62ch; color: var(--section-quiet); }
+
+.budbear-poster {
+  width: min(100%, 16rem);
+  margin-top: 1.15rem;
+}
+
+.poster-art,
+.photo-frame:has(.poster-subtitle:not([hidden])) {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+}
+
+.poster-subtitle {
+  position: absolute;
+  top: 27.6%;
+  left: 45%;
+  transform: translateX(-50%);
+  color: #fff1df;
+  font-size: clamp(.6rem, 5cqw, 1.125rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .16em;
+  text-shadow: 0 1px 5px #221a13;
+  pointer-events: none;
+}
+
 .photo-gallery {
   grid-column: 1 / -1;
   display: grid;
@@ -342,6 +382,16 @@
   max-height: 64dvh;
   object-fit: contain;
   margin-inline: auto;
+}
+
+.photo-frame:has(.poster-subtitle:not([hidden])) {
+  width: min(81vw, 21rem, 44dvh);
+  margin-inline: auto;
+}
+
+.photo-frame:has(.poster-subtitle:not([hidden])) .photo-large {
+  width: 100%;
+  max-height: none;
 }
 .video-player {
   width: min(81vw, 22rem, 35dvh);

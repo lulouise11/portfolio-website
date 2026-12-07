@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#25130f">
   <title>Ruyi — International Communication Portfolio</title>
   <link rel="alternate" hreflang="zh-CN" href="zh/">
+  <link rel="alternate" hreflang="nl" href="nl/">
   <link rel="icon" href="assets/ruyi-mark.svg">
   <script>
     // Choose the motion mode before the first paint, so the intro never flashes in late.
@@ -29,10 +30,10 @@
     })();
   </script>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="overlap.css?v=6">
-  <script defer src="overlap.js?v=6"></script>
-  <link rel="stylesheet" href="portfolio-sections.css?v=8">
-  <script src="portfolio-sections.js?v=6" defer></script>
+  <link rel="stylesheet" href="overlap.css?v=7">
+  <script defer src="overlap.js?v=7"></script>
+  <link rel="stylesheet" href="portfolio-sections.css?v=9">
+  <script src="portfolio-sections.js?v=7" defer></script>
 </head>
 <body>
   <svg class="signature-source" width="0" height="0" aria-hidden="true">
@@ -106,6 +107,7 @@
         <select id="language">
           <option value="en" lang="en" selected>English</option>
           <option value="zh" lang="zh-CN">中文</option>
+          <option value="nl" lang="nl">Nederlands</option>
         </select>
       </label>
     </header>
@@ -304,6 +306,19 @@
               <div><dt>Responsibilities</dt><dd>I contributed to IP development and creative planning for Bailong, an AI-generated short drama. I also helped develop the plot and edit content.</dd></div>
               <div><dt>Highlight</dt><dd>I developed Bailong’s character concept and visual identity, drawing on the original design of Bailongma, the White Dragon Horse. The series reached a popularity score of about 11.47 million on Hongguo.</dd></div>
             </dl>
+            <section class="budbear-case" aria-labelledby="budbear-case-title">
+              <h4 id="budbear-case-title">Bailong character development</h4>
+              <p>I explored different poses, expressions and markings for the pony character and drafted an early visual concept for the male lead.</p>
+              <figure class="project-figure budbear-poster">
+                <button type="button" class="project-photo" aria-haspopup="dialog" aria-label="Enlarge the Bailong series poster" data-preview-subtitle="Bailong">
+                  <span class="poster-art">
+                    <img src="assets/projects/budbear-bailong-poster.webp" alt="The released Bailong poster, with a close-up of the lead character and the chibi character beside the Chinese title." width="1050" height="1500" loading="lazy" decoding="async">
+                    <span class="poster-subtitle" lang="en" aria-hidden="true">Bailong</span>
+                  </span>
+                </button>
+                <figcaption>Released series poster</figcaption>
+              </figure>
+            </section>
           </article>
           <article class="experience-panel" id="experience-panel-xiamenair" role="tabpanel" aria-labelledby="experience-tab-xiamenair" tabindex="0" hidden>
             <p class="experience-note">XiamenAir Marketing Committee</p>
@@ -367,7 +382,10 @@
   <dialog class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-caption">
     <button class="photo-close" type="button" autofocus>Close</button>
     <figure>
-      <img class="photo-large" alt="" hidden>
+      <div class="photo-frame" hidden>
+        <img class="photo-large" alt="">
+        <span class="poster-subtitle" lang="en" aria-hidden="true" hidden></span>
+      </div>
       <div class="video-player" hidden></div>
       <figcaption>
         <h3 id="photo-title"></h3>

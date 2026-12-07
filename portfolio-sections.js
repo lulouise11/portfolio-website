@@ -2,7 +2,9 @@
   const gallery = document.querySelector('[data-photo-gallery]');
   const pointerLight = document.querySelector('.pointer-light');
   const dialog = document.querySelector('.photo-dialog');
+  const photoFrame = dialog.querySelector('.photo-frame');
   const largePhoto = dialog.querySelector('.photo-large');
+  const photoSubtitle = photoFrame.querySelector('.poster-subtitle');
   const videoPlayer = dialog.querySelector('.video-player');
   const videoLink = dialog.querySelector('.photo-video-link');
   const photoTitle = dialog.querySelector('#photo-title');
@@ -19,7 +21,10 @@
       src: image?.src,
       alt: image?.alt,
       title: trigger.closest('figure').querySelector('figcaption').textContent.trim(),
-      caption: trigger.closest('article').querySelector('h3').textContent.trim()
+      caption: trigger.closest('.budbear-case')?.querySelector('h4')?.textContent.trim() ??
+        trigger.closest('article').querySelector('h3').textContent.trim(),
+      subtitle: trigger.dataset.previewSubtitle,
+      showInGallery: !trigger.closest('[data-experience]')
     };
     if (trigger.matches('.project-video')) {
       if (!/^[\w-]{11}$/.test(youtubeId ?? '')) return null;
@@ -85,7 +90,7 @@
   });
   window.addEventListener('blur', hidePointer);
 
-  const tiles = projectMedia.filter(media => !media.video).map(media => {
+  const tiles = projectMedia.filter(media => media.showInGallery && !media.video).map(media => {
     const { src, title } = media;
     const tile = document.createElement('button');
     tile.className = 'gallery-tile';
@@ -121,12 +126,14 @@
     tile.style.removeProperty('--tilt-y');
   });
 
-  function openMedia({ src, alt, title, caption, video }, trigger) {
+  function openMedia({ src, alt, title, caption, subtitle, video }, trigger) {
     if (dialog.open) return;
     photoTitle.textContent = title;
     photoCaption.textContent = caption;
     activeTrigger = trigger;
-    largePhoto.hidden = Boolean(video);
+    photoFrame.hidden = Boolean(video);
+    photoSubtitle.hidden = !subtitle;
+    photoSubtitle.textContent = subtitle ?? '';
     videoPlayer.hidden = !video;
     videoLink.hidden = !video;
     if (video) {
@@ -144,7 +151,7 @@
     }
     dialog.showModal();
     if (!video && canAnimate()) {
-      zoom = largePhoto.animate([
+      zoom = photoFrame.animate([
         { transform: 'scale(.82)', opacity: .55 },
         { transform: 'scale(1)', opacity: 1 }
       ], { duration: 320, easing: 'cubic-bezier(.16, 1, .3, 1)' });

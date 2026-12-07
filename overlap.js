@@ -1,6 +1,6 @@
 const root = document.documentElement;
 const languageSelect = document.querySelector('#language');
-const currentLanguage = root.lang === 'zh-CN' ? 'zh' : 'en';
+const currentLanguage = root.lang.split('-')[0];
 const hero = document.querySelector('.hero');
 const scene = document.querySelector('.scene');
 const portrait = document.querySelector('.portrait');
@@ -127,7 +127,8 @@ function selectProject(index) {
 languageSelect.addEventListener('change', () => {
   const nextLanguage = languageSelect.value;
   if (nextLanguage === currentLanguage) return;
-  const url = new URL(nextLanguage === 'zh' ? 'zh/' : '../', location.href);
+  const siteRoot = new URL(currentLanguage === 'en' ? './' : '../', location.href);
+  const url = new URL(nextLanguage === 'en' ? './' : `${nextLanguage}/`, siteRoot);
   url.search = location.search;
   url.hash = location.hash;
   location.assign(url.href);
